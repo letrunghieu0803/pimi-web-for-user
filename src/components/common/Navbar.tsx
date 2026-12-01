@@ -5,8 +5,9 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { useSocket } from '@/context/SocketContext';
 import { useToast } from '@/context/ToastContext';
-import { Home, Search, Menu, X, Building2, HelpCircle, Info, LogIn, UserPlus, User, CalendarCheck, LogOut, ChevronDown, Bell, CheckCheck, Languages, Newspaper, Heart, History } from 'lucide-react';
+import { Home, Search, Menu, X, HelpCircle, Info, LogIn, UserPlus, User, CalendarCheck, LogOut, ChevronDown, Bell, CheckCheck, Languages, Newspaper, Heart, History } from 'lucide-react';
 import { notificationApi, NotificationItem, getNotificationLink } from '@/services/notificationApi';
+import { BrandLogo } from '@/components/common/BrandLogo';
 
 const LanguageSwitcher: React.FC<{ className?: string }> = ({ className = '' }) => {
   const { i18n } = useTranslation();
@@ -210,9 +211,7 @@ export const Navbar: React.FC = () => {
           
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group shrink-0">
-            <div className="w-11 h-11 rounded-2xl gradient-bg flex items-center justify-center shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-              <Building2 className="w-6 h-6 text-white" />
-            </div>
+            <BrandLogo className="w-11 h-11 rounded-2xl group-hover:scale-105 transition-transform" />
             <div>
               <span className="block text-2xl font-black tracking-tight text-slate-900 font-heading leading-tight">
                 Pimi<span className="gradient-text">.vn</span>

@@ -4,6 +4,12 @@ Nhật ký các đợt phát triển tính năng (mới nhất ở trên cùng).
 
 ---
 
+## 2026-12-01 — Logo thương hiệu: linh vật chim cánh cụt Pimi ở mọi chỗ
+
+**Thay đổi:** Thêm `components/common/BrandLogo.tsx` (ảnh `/favicon.png`, kích thước/bo góc qua className) và thay ô tím icon toà nhà bằng logo này ở header, footer, trang Đăng nhập, Quên mật khẩu. Đồng bộ cùng đợt với web chủ nhà và admin.
+
+**Đã kiểm tra:** web local: 4 chỗ hiện ảnh 512px nét ở 40–56px; `tsc -p tsconfig.app.json` sạch.
+
 ## 2026-12-01 — Trang chủ: làm lại phần hero theo thiết kế mới
 
 **Thay đổi:**

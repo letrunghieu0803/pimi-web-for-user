@@ -2,7 +2,8 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { CONTACT, CONTACT_MAILTO_HREF, CONTACT_TEL_HREF } from '@/constants/contact';
-import { Building2, Phone, Mail, MapPin, ShieldCheck, Heart, ArrowUpRight, PhoneCall, Shield, FileText, MessageSquare } from 'lucide-react';
+import { Phone, Mail, MapPin, ShieldCheck, Heart, ArrowUpRight, PhoneCall, Shield, FileText, MessageSquare } from 'lucide-react';
+import { BrandLogo } from '@/components/common/BrandLogo';
 
 export const Footer: React.FC = () => {
   const { t } = useTranslation();
@@ -14,9 +15,7 @@ export const Footer: React.FC = () => {
           {/* Brand Info */}
           <div className="lg:col-span-2 space-y-4">
             <Link to="/" className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl gradient-bg flex items-center justify-center text-white shadow-lg">
-                <Building2 className="w-5 h-5" />
-              </div>
+              <BrandLogo className="w-10 h-10 rounded-2xl" />
               <span className="text-2xl font-black text-white font-heading">
                 Pimi<span className="text-indigo-400">.vn</span>
               </span>

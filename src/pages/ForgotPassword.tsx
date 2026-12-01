@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
-import { Mail, Lock, KeyRound, ArrowLeft, Building2, Send, Eye, EyeOff } from 'lucide-react';
+import { Mail, Lock, KeyRound, ArrowLeft, Send, Eye, EyeOff } from 'lucide-react';
 import { Seo } from '@/components/common/Seo';
 import { useToast } from '@/context/ToastContext';
 import { axiosClient } from '@/services/axiosClient';
 import { getApiErrorMessage } from '@/utils/apiError';
+import { BrandLogo } from '@/components/common/BrandLogo';
 
 export const ForgotPassword: React.FC = () => {
   const { t } = useTranslation();
@@ -100,9 +101,7 @@ export const ForgotPassword: React.FC = () => {
       <div className="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-8 shadow-2xl">
         {/* Brand Header */}
         <div className="text-center mb-8">
-          <div className="w-14 h-14 rounded-2xl gradient-bg flex items-center justify-center mx-auto mb-3 shadow-lg shadow-indigo-500/20">
-            <Building2 className="w-8 h-8 text-white" />
-          </div>
+          <BrandLogo alt="Pimi" className="w-14 h-14 rounded-2xl mx-auto mb-3" />
           <h1 className="text-2xl font-bold text-slate-800 mb-1">{t('forgotPassword.title')}</h1>
           <p className="text-xs text-slate-500">
             {step === 1

@@ -4,9 +4,10 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
 import { getApiErrorMessage } from '@/utils/apiError';
-import { Building2, Phone, Lock, LogIn, ShieldCheck, Eye, EyeOff } from 'lucide-react';
+import { Phone, Lock, LogIn, ShieldCheck, Eye, EyeOff } from 'lucide-react';
 import { Seo } from '@/components/common/Seo';
 import { ReactivateAccountModal } from '@/components/auth/ReactivateAccountModal';
+import { BrandLogo } from '@/components/common/BrandLogo';
 
 // Mã lỗi backend trả khi đăng nhập vào tài khoản đã bị vô hiệu hoá: 000045 là mã thật AuthService.login()
 // ném (ERR_MSG_ACCOUNT_IS_DEACTIVATED); 000058 là mã app di động đang bắt (signIn/hooks.ts) — bắt cả hai
@@ -74,9 +75,7 @@ export const Login: React.FC = () => {
 
         {/* Header */}
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl gradient-bg flex items-center justify-center text-white mx-auto shadow-lg shadow-indigo-500/25">
-            <Building2 className="w-6 h-6" />
-          </div>
+          <BrandLogo alt="Pimi" className="w-12 h-12 rounded-2xl mx-auto" />
           <h1 className="text-2xl font-black text-slate-900 font-heading">
             {t('login.title')}
           </h1>
