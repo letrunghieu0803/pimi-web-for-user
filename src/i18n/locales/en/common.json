@@ -165,10 +165,10 @@
     "unfavorite": "Remove from favorites",
     "favoriteError": "Couldn't update favorites, please try again",
     "acceptsForeignTenants": "Accepts foreign tenants",
-    "postedJustNow": "Just posted",
-    "postedMinutes": "Posted {{count}}m ago",
-    "postedHours": "Posted {{count}}h ago",
-    "postedDays": "Posted {{count}}d ago"
+    "postedJustNow": "Just now",
+    "postedMinutes": "{{count}}m ago",
+    "postedHours": "{{count}}h ago",
+    "postedDays": "{{count}}d ago"
   },
   "contact": {
     "badge": "Contact Support",

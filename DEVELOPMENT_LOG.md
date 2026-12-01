@@ -4,6 +4,12 @@ Nhật ký các đợt phát triển tính năng (mới nhất ở trên cùng).
 
 ---
 
+## 2026-12-01 — Thẻ phòng: mốc thời gian không kèm chữ "Đăng"
+
+**Thay đổi:** Nhãn trên ảnh thẻ phòng chỉ còn mốc thời gian: "7 ngày trước", "3 giờ trước", "5 phút trước", "Vừa xong" (trước: "Đăng 7 ngày trước", "Vừa đăng"); en: "7d ago", "Just now". Đồng bộ với app.
+
+**Đã kiểm tra:** trang Tìm phòng local, các thẻ hiện "7 ngày trước".
+
 ## 2026-12-01 — Logo thương hiệu: linh vật chim cánh cụt Pimi ở mọi chỗ
 
 **Thay đổi:** Thêm `components/common/BrandLogo.tsx` (ảnh `/favicon.png`, kích thước/bo góc qua className) và thay ô tím icon toà nhà bằng logo này ở header, footer, trang Đăng nhập, Quên mật khẩu. Đồng bộ cùng đợt với web chủ nhà và admin.
