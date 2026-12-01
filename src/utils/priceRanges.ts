@@ -26,11 +26,18 @@ export const PRICE_BUCKETS: Record<PriceTerm, PriceBucket[]> = {
   ],
 };
 
+// Khoảng giá chỉ dùng cho link gợi ý nhanh ở trang chủ (vd "Cầu Giấy dưới 5 triệu") — không hiện thành
+// lựa chọn trong bộ lọc /rooms (trùng với các mốc ở trên), nhưng URL `?priceRange=0-5m` vẫn lọc đúng giá.
+const LINK_ONLY_PRICE_BUCKETS: Record<PriceTerm, PriceBucket[]> = {
+  SHORT_TERM: [],
+  LONG_TERM: [{ id: '0-5m', max: 5000000, labelKey: 'home.quickCauGiayUnder5m' }],
+};
+
 /** Id không thuộc loại hình đang tìm (vd khoảng giá tháng khi đang xem ngắn hạn) = không lọc giá. */
 export const priceBucketToMinMax = (
   priceRange: string | undefined,
   term: PriceTerm = 'SHORT_TERM',
 ): { minPrice?: number; maxPrice?: number } => {
-  const bucket = PRICE_BUCKETS[term].find((b) => b.id === priceRange);
+  const bucket = [...PRICE_BUCKETS[term], ...LINK_ONLY_PRICE_BUCKETS[term]].find((b) => b.id === priceRange);
   return bucket ? { minPrice: bucket.min, maxPrice: bucket.max } : {};
 };

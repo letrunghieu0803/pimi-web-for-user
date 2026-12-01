@@ -1,14 +1,15 @@
-import { PRICE_BUCKETS } from '@/utils/priceRanges';
+import { PRICE_BUCKETS, PriceTerm } from '@/utils/priceRanges';
+import { formatRoomTypeLabel, isKnownRoomType } from '@/utils/roomType';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Room } from '@/types';
 import { roomApi } from '@/services/roomApi';
 import { RoomCard } from '@/components/common/RoomCard';
 import { HotLocationsSlider } from '@/components/home/HotLocationsSlider';
 import { BannerSlider } from '@/components/home/BannerSlider';
 import { NewsArticlesSlider } from '@/components/home/NewsArticlesSlider';
-import { Search, ShieldCheck, Zap, PhoneCall, Sparkles, Building2, ChevronRight, HeartHandshake, MapPin, History, Calendar } from 'lucide-react';
+import { ShieldCheck, Zap, PhoneCall, Sparkles, Building2, ChevronRight, ChevronDown, HeartHandshake, MapPin, History, Calendar, House, CircleDollarSign } from 'lucide-react';
 import { useSearchFacets } from '@/hooks/useSearchFacets';
 import { usePublicPlatformSettings } from '@/hooks/usePublicPlatformSettings';
 import { CardGridSkeleton } from '@/components/ui/Skeleton';
@@ -18,6 +19,50 @@ import { CONTACT, CONTACT_TEL_HREF } from '@/constants/contact';
 import { JsonLd } from '@/components/common/JsonLd';
 import { SITE_URL, SITE_NAME, DEFAULT_SEO } from '@/config/seo';
 import { recentlyViewedApi } from '@/utils/recentlyViewed';
+
+type HeroTermId = 'LONG_TERM' | 'SHORT_TERM';
+
+// 2 tab hình thức thuê ở hero, khớp 2 loại thuê của backend (dài hạn/ngắn hạn).
+const HERO_TERMS: { id: HeroTermId; emoji: string; labelKey: string; rentalTermType: PriceTerm }[] = [
+  { id: 'LONG_TERM', emoji: '🏠', labelKey: 'home.termLongTerm', rentalTermType: 'LONG_TERM' },
+  { id: 'SHORT_TERM', emoji: '🛏️', labelKey: 'home.termShortTerm', rentalTermType: 'SHORT_TERM' },
+];
+
+// Gợi ý nhanh dưới thanh tìm kiếm — tất cả là thuê dài hạn. Từ khoá `search` khớp theo tên phòng, tên nhà
+// và địa chỉ (xem rent-rooms.service ở backend); "0-5m" là khoảng giá chỉ dùng cho link (utils/priceRanges).
+const QUICK_SEARCHES: { labelKey: string; params: Record<string, string> }[] = [
+  { labelKey: 'home.quickNearHoangCau', params: { rentalTermType: 'LONG_TERM', search: 'Hoàng Cầu' } },
+  { labelKey: 'home.quickCauGiayUnder5m', params: { rentalTermType: 'LONG_TERM', search: 'Cầu Giấy', priceRange: '0-5m' } },
+  { labelKey: 'home.quickFullyFurnished', params: { rentalTermType: 'LONG_TERM', search: 'full nội thất' } },
+  { labelKey: 'home.quickNoLandlord', params: { rentalTermType: 'LONG_TERM', search: 'không chung chủ' } },
+];
+
+// 1 ô chọn trong thanh tìm kiếm hero: icon + nhãn nhỏ in hoa + <select> trơn (giữ select gốc để dùng được
+// bàn phím/trình đọc màn hình và bảng chọn native trên điện thoại).
+const HeroSelectField: React.FC<{
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  children: React.ReactNode;
+}> = ({ icon: Icon, label, value, onChange, children }) => (
+  <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-2xl px-4 py-3 transition-colors hover:bg-slate-50 focus-within:bg-sky-50/70 md:rounded-full md:px-5">
+    <Icon className="h-8 w-8 shrink-0 text-[#3a7cb8]" strokeWidth={1.75} />
+    <span className="min-w-0 flex-1">
+      <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400">{label}</span>
+      <span className="relative block">
+        <select
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="w-full cursor-pointer appearance-none truncate bg-transparent pr-6 text-base font-bold text-slate-800 focus:outline-none"
+        >
+          {children}
+        </select>
+        <ChevronDown className="pointer-events-none absolute right-0 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+      </span>
+    </span>
+  </label>
+);
 
 // Dùng chung cho 2 section "Nhà ngắn hạn"/"Nhà dài hạn" ở trang chủ — cùng 1 khuôn hình
 // (header + lưới phòng + nút "Xem thêm"), chỉ khác rentalTermType/icon/tiêu đề. Tự ẩn hẳn khi
@@ -83,11 +128,32 @@ export const Home: React.FC = () => {
   // Đọc thẳng từ localStorage lúc mount — không qua API nào, xem src/utils/recentlyViewed.ts.
   const [recentlyViewed] = useState(() => recentlyViewedApi.getAll());
 
-  // Rỗng = tất cả quận/huyện. Danh sách quận lấy từ search-facets (ô tìm nhanh dẫn tới /rooms mặc định
-  // ngắn hạn nên dùng facets ngắn hạn); lỗi/đang tải thì ô chọn chỉ có mục "Tất cả" — vẫn tìm được.
+  // Ô tìm nhanh ở hero: tab hình thức thuê quyết định danh sách quận/loại phòng (search-facets) và bộ khoảng
+  // giá (tháng hay ngày). Rỗng/ALL = không lọc; lỗi/đang tải thì ô chọn chỉ có mục "Tất cả" — vẫn tìm được.
+  const navigate = useNavigate();
+  const [heroTerm, setHeroTerm] = useState<HeroTermId>('LONG_TERM');
+  const rentalTermType = HERO_TERMS.find((term) => term.id === heroTerm)!.rentalTermType;
+  const { facets } = useSearchFacets(rentalTermType);
   const [searchDistrict, setSearchDistrict] = useState('');
-  const { facets } = useSearchFacets('SHORT_TERM');
+  const [searchRoomType, setSearchRoomType] = useState('ALL');
   const [searchPrice, setSearchPrice] = useState('ALL');
+
+  // Đổi hình thức thuê thì quận/loại phòng/khoảng giá đã chọn có thể không còn trong danh sách mới → về "Tất cả".
+  const handleHeroTermChange = (id: HeroTermId) => {
+    setHeroTerm(id);
+    setSearchDistrict('');
+    setSearchRoomType('ALL');
+    setSearchPrice('ALL');
+  };
+
+  const handleHeroSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const params = new URLSearchParams({ rentalTermType });
+    if (searchDistrict) params.set('district', searchDistrict);
+    if (searchRoomType !== 'ALL') params.set('roomType', searchRoomType);
+    if (searchPrice !== 'ALL') params.set('priceRange', searchPrice);
+    navigate(`/rooms?${params.toString()}`);
+  };
 
   useEffect(() => {
     setLoading(true);
@@ -138,92 +204,130 @@ export const Home: React.FC = () => {
       />
 
       {/* Hero Section */}
-      <section className="relative pt-12 pb-20 overflow-hidden bg-gradient-to-b from-indigo-50/70 via-slate-50 to-slate-50 border-b border-slate-200/60">
-        
-        {/* Background Gradients & Glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-r from-indigo-300/20 via-purple-300/20 to-pink-300/20 blur-3xl pointer-events-none -z-10" />
+      <section className="relative overflow-hidden bg-gradient-to-b from-sky-100 via-sky-50/70 to-slate-50 pt-12 pb-14 sm:pt-16 sm:pb-16">
+        {/* Quầng sáng xanh nhạt phía sau tiêu đề */}
+        <div className="pointer-events-none absolute -top-24 left-1/2 -z-0 h-[28rem] w-[56rem] max-w-full -translate-x-1/2 rounded-full bg-sky-200/50 blur-3xl" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto space-y-6">
-            
-            {/* Tag Badges */}
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-100/80 text-indigo-700 text-xs font-bold tracking-wide border border-indigo-200 shadow-sm animate-pulse">
-                <Sparkles className="w-4 h-4 text-indigo-600" />
-                <span>{t('home.heroBadge')}</span>
-              </div>
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-center text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-100 bg-white/90 px-4 py-2 text-xs sm:text-sm font-semibold text-[#24557f] shadow-sm">
+              <span aria-hidden>✨</span>
+              <span>{t('home.heroBadge')}</span>
+            </span>
 
-              <Link
-                to="/rooms?nearby=true"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md shadow-emerald-500/20 transition-all hover:scale-105"
-              >
-                <MapPin className="w-3.5 h-3.5" />
-                <span>📍 {t('home.nearbyButton')}</span>
-              </Link>
-            </div>
-
-            {/* Main Title */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-none font-heading">
-              {t('home.heroTitleLine1')} <br className="hidden sm:inline" />
-              <span className="gradient-text">{t('home.heroTitleHighlight')}</span>
+            <h1 className="mt-7 max-w-5xl text-4xl sm:text-5xl lg:text-[64px] font-bold tracking-tight leading-[1.1] text-slate-900 font-heading text-balance">
+              {t('home.heroTitlePrefix')} <span className="text-[#3f87c4]">{t('home.heroTitleHighlight')}</span>{' '}
+              {t('home.heroTitleSuffix')}
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-              {t('home.heroSubtitle')}
-            </p>
+            <p className="mt-5 text-lg sm:text-2xl text-slate-600">{t('home.heroSubtitle')}</p>
 
-            {/* Quick Hero Search Bar */}
-            <div className="glass-panel p-3 sm:p-4 rounded-3xl shadow-2xl border border-slate-200/90 max-w-2xl mx-auto flex flex-col sm:flex-row items-center gap-3">
-              
-              <div className="w-full sm:w-1/2 relative">
-                <select
-                  value={searchDistrict}
-                  onChange={(e) => setSearchDistrict(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-sm font-bold text-slate-800 focus:outline-none focus:border-indigo-500"
-                >
-                  <option value="">{t('roomFilterBar.districtAll')}</option>
-                  {facets?.locations.map((loc) => (
-                    <optgroup key={loc.province} label={loc.province}>
-                      {loc.districts.map((d) => (
-                        <option key={`${loc.province}-${d.name}`} value={d.name}>
-                          {d.name}
-                        </option>
-                      ))}
-                    </optgroup>
-                  ))}
-                </select>
-              </div>
-
-              <div className="w-full sm:w-1/2 relative">
-                <select
-                  value={searchPrice}
-                  onChange={(e) => setSearchPrice(e.target.value)}
-                  className="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-sm font-bold text-slate-800 focus:outline-none focus:border-indigo-500"
-                >
-                  <option value="ALL">{t('home.priceAll')}</option>
-                  {/* Ô tìm nhanh dẫn tới /rooms mặc định ngắn hạn nên dùng khoảng giá ngắn hạn. */}
-                  {PRICE_BUCKETS.SHORT_TERM.map((b) => (
-                    <option key={b.id} value={b.id}>
-                      {t(b.labelKey)}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <Link
-                to={`/rooms?${[
-                  searchDistrict ? `district=${encodeURIComponent(searchDistrict)}` : '',
-                  `priceRange=${searchPrice}`,
-                ]
-                  .filter(Boolean)
-                  .join('&')}`}
-                className="w-full sm:w-auto gradient-bg text-white px-8 py-3.5 rounded-2xl text-sm font-bold shadow-lg shadow-indigo-500/25 hover:scale-105 transition-all flex items-center justify-center gap-2 shrink-0"
-              >
-                <Search className="w-4 h-4" />
-                <span>{t('home.searchNow')}</span>
-              </Link>
+            {/* Hình thức thuê */}
+            <div
+              role="group"
+              aria-label={t('home.termTabsLabel')}
+              className="mt-7 grid w-full max-w-lg grid-cols-2 gap-1 rounded-full border border-slate-200/80 bg-white/90 p-1.5 shadow-sm"
+            >
+              {HERO_TERMS.map((term) => {
+                const active = heroTerm === term.id;
+                return (
+                  <button
+                    key={term.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => handleHeroTermChange(term.id)}
+                    className={`flex items-center justify-center gap-2 rounded-full px-2 py-3 text-sm sm:text-lg font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3f87c4] focus-visible:ring-offset-2 ${
+                      active ? 'bg-[#3a7cb8] text-white shadow-md shadow-sky-800/20' : 'text-slate-700 hover:bg-sky-50'
+                    }`}
+                  >
+                    <span aria-hidden>{term.emoji}</span>
+                    <span>{t(term.labelKey)}</span>
+                  </button>
+                );
+              })}
             </div>
 
+            {/* Thanh tìm nhanh: khu vực + loại chỗ ở + khoảng giá */}
+            <form
+              onSubmit={handleHeroSearch}
+              className="mt-8 flex w-full max-w-5xl flex-col gap-1 rounded-3xl border border-slate-200/80 bg-white p-2 text-left shadow-xl shadow-sky-900/5 md:flex-row md:items-center md:rounded-full"
+            >
+              <HeroSelectField
+                icon={MapPin}
+                label={t('home.searchAreaLabel')}
+                value={searchDistrict}
+                onChange={setSearchDistrict}
+              >
+                <option value="">{t('roomFilterBar.districtAll')}</option>
+                {facets?.locations.map((loc) => (
+                  <optgroup key={loc.province} label={loc.province}>
+                    {loc.districts.map((d) => (
+                      <option key={`${loc.province}-${d.name}`} value={d.name}>
+                        {d.name}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </HeroSelectField>
+              <span aria-hidden className="hidden h-10 w-px shrink-0 bg-slate-200 md:block" />
+              <HeroSelectField
+                icon={House}
+                label={t('home.searchRoomTypeLabel')}
+                value={searchRoomType}
+                onChange={setSearchRoomType}
+              >
+                <option value="ALL">{t('home.searchRoomTypeAll')}</option>
+                {facets?.roomTypes
+                  .filter((rt) => isKnownRoomType(rt.type))
+                  .map((rt) => (
+                    <option key={rt.type} value={rt.type}>
+                      {formatRoomTypeLabel(rt.type, t)}
+                    </option>
+                  ))}
+              </HeroSelectField>
+              <span aria-hidden className="hidden h-10 w-px shrink-0 bg-slate-200 md:block" />
+              <HeroSelectField
+                icon={CircleDollarSign}
+                label={t(rentalTermType === 'LONG_TERM' ? 'home.searchPriceMonthLabel' : 'home.searchPriceDayLabel')}
+                value={searchPrice}
+                onChange={setSearchPrice}
+              >
+                <option value="ALL">{t('home.priceAll')}</option>
+                {PRICE_BUCKETS[rentalTermType].map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {t(b.labelKey)}
+                  </option>
+                ))}
+              </HeroSelectField>
+              <button
+                type="submit"
+                className="mt-1 flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#3a7cb8] px-9 py-4 text-base sm:text-lg font-bold text-white shadow-lg shadow-sky-800/20 transition-colors hover:bg-[#2f6aa0] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3f87c4] focus-visible:ring-offset-2 md:mt-0 md:ml-2"
+              >
+                <span aria-hidden>🔍</span>
+                <span>{t('home.searchNow')}</span>
+              </button>
+            </form>
+
+            {/* Gợi ý nhanh */}
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+              <span className="text-sm text-slate-400">{t('home.quickSuggestLabel')}</span>
+              {QUICK_SEARCHES.map((q) => (
+                <Link
+                  key={q.labelKey}
+                  to={`/rooms?${new URLSearchParams(q.params).toString()}`}
+                  className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-sky-300 hover:text-[#2f6aa0]"
+                >
+                  {t(q.labelKey)}
+                </Link>
+              ))}
+              <Link
+                to="/rooms?nearby=true"
+                className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 transition-colors hover:bg-emerald-100"
+              >
+                <MapPin className="w-3.5 h-3.5" />
+                <span>{t('home.nearbyButton')}</span>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

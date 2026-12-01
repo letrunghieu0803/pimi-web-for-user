@@ -4,6 +4,18 @@ Nhật ký các đợt phát triển tính năng (mới nhất ở trên cùng).
 
 ---
 
+## 2026-12-01 — Trang chủ: làm lại phần hero theo thiết kế mới
+
+**Thay đổi:**
+- Hero mới: badge "✨ Xác thực chính chủ • Đặt lịch xem phòng miễn phí 30s", tiêu đề "Hôm nay bạn muốn **ở đâu** cùng Pimi?" (chữ "ở đâu" xanh), câu phụ, nền xanh nhạt.
+- 2 tab hình thức thuê **Lâu dài** (mặc định) / **Qua ngày**, khớp 2 loại thuê của backend. Tab quyết định danh sách quận + loại phòng (search-facets theo loại thuê) và bộ khoảng giá (nhãn "Khoảng giá/tháng" hoặc "/ngày"); đổi tab thì các lựa chọn về "Tất cả". Trước đây ô tìm nhanh luôn tìm ngắn hạn.
+- Thanh tìm kiếm 3 ô Khu vực / Loại chỗ ở (mới) / Khoảng giá + nút "🔍 Tìm ngay" (form, Enter để tìm); trên điện thoại các ô xếp dọc. Giữ `<select>` gốc cho bàn phím/trình đọc màn hình.
+- "Gợi ý nhanh": Gần hồ Hoàng Cầu, Cầu Giấy dưới 5 triệu, Full nội thất, Không chung chủ (đều thuê dài hạn, tìm theo từ khoá trên tên phòng/tên nhà/địa chỉ) + giữ nút "Tìm trọ quanh đây" thành 1 gợi ý.
+- `utils/priceRanges.ts`: thêm khoảng giá chỉ dùng cho link `0-5m` (dài hạn, ≤ 5 triệu) — không hiện trong bộ lọc /rooms nhưng `?priceRange=0-5m` vẫn lọc đúng.
+- i18n vi/en: key hero mới, bỏ `home.heroTitleLine1`.
+
+**Đã kiểm tra:** web local ở 375/800/1440px, vi + en; "Tìm ngay" (Qua ngày + Quận Đống Đa + 300–500k) ra đúng URL và API `minPrice/maxPrice/rentalTermType`; gợi ý "Cầu Giấy dưới 5 triệu" gửi `maxPrice=5000000`. Không lỗi console; `tsc -p tsconfig.app.json` sạch.
+
 ## 2026-11-28 — Đồng bộ `main` vào `feat/booking-news-privacy` (sửa báo xung đột trên GitHub)
 
 **Vì sao:** GitHub báo "Can't automatically merge" khi so `main` với `feat/booking-news-privacy`, dù không có dòng code nào xung đột: lịch sử bị bắt chéo (merge base: 6edcc01 8185b4a ) do `main` nhận nhánh qua nhiều PR trong khi nhánh lại merge `product`.
