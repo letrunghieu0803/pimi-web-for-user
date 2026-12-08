@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ChevronLeft, CheckCircle2, AlertTriangle, CreditCard, Loader2 } from 'lucide-react';
+import { ChevronLeft, CheckCircle2, AlertTriangle, CreditCard, Landmark, Loader2 } from 'lucide-react';
 import { bookingApi, Booking } from '@/services/bookingApi';
 import { getApiErrorMessage } from '@/utils/apiError';
 import { Seo } from '@/components/common/Seo';
@@ -31,7 +31,9 @@ export const BookingPayment: React.FC = () => {
   const [error, setError] = useState('');
   const [showCancel, setShowCancel] = useState(false);
   const [remainingMs, setRemainingMs] = useState(0);
-  const [openingCard, setOpeningCard] = useState(false);
+  const [openingMethod, setOpeningMethod] = useState<'bank' | 'card' | null>(null);
+  // true khi khách đang xem QR mà bấm "Chọn phương thức khác".
+  const [choosingAgain, setChoosingAgain] = useState(false);
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const countdownRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -48,21 +50,36 @@ export const BookingPayment: React.FC = () => {
     }
   };
 
+  // Chỉ gọi API của phương thức khách vừa chọn.
+  const payByBank = async () => {
+    if (!bookingId) return;
+    setOpeningMethod('bank');
+    try {
+      const res: any = await bookingApi.createBankTransfer(bookingId);
+      setBooking(res?.data || res);
+      setChoosingAgain(false);
+    } catch (err) {
+      toast.error(getApiErrorMessage(err));
+    } finally {
+      setOpeningMethod(null);
+    }
+  };
+
   const payByCard = async () => {
     if (!bookingId) return;
-    setOpeningCard(true);
+    setOpeningMethod('card');
     try {
       const res: any = await bookingApi.createCardPayment(bookingId);
       window.location.assign((res?.data || res).paymentUrl);
     } catch (err) {
       toast.error(getApiErrorMessage(err));
-      setOpeningCard(false);
+      setOpeningMethod(null);
     }
   };
 
   // Bấm "Back" từ trang 9Pay, trình duyệt có thể khôi phục trang này nguyên trạng thái "đang mở".
   useEffect(() => {
-    const reset = () => setOpeningCard(false);
+    const reset = () => setOpeningMethod(null);
     window.addEventListener('pageshow', reset);
     return () => window.removeEventListener('pageshow', reset);
   }, []);
@@ -139,6 +156,13 @@ export const BookingPayment: React.FC = () => {
   const isCancelled = booking.status === 'CANCELLED';
   const canRequestCancel = (isPending || booking.status === 'PAID') && !booking.refund;
   const isPaidOrLater = ['PAID', 'CHECKED_IN', 'PAYOUT_COMPLETED'].includes(booking.status);
+  const showMethods = choosingAgain || !booking.qrImageBase64;
+  const methods = [
+    { key: 'bank' as const, Icon: Landmark, title: t('bookingPayment.methodBankTitle'), note: t('bookingPayment.methodBankNote'), onClick: payByBank },
+    ...(booking.cardPaymentAvailable
+      ? [{ key: 'card' as const, Icon: CreditCard, title: t('bookingPayment.methodCardTitle'), note: t('bookingPayment.cardNote'), onClick: payByCard }]
+      : []),
+  ];
 
   return (
     <div className="max-w-xl mx-auto px-4 sm:px-6 py-8 space-y-6">
@@ -179,44 +203,61 @@ export const BookingPayment: React.FC = () => {
               <p className="text-3xl font-black text-slate-900">{formatCountdown(remainingMs)}</p>
             </div>
 
-            {booking.qrImageBase64 && (
-              <div className="flex justify-center p-4 bg-slate-50 rounded-2xl border border-slate-200">
-                <img src={booking.qrImageBase64} alt="QR" className="w-56 h-56 object-contain" />
-              </div>
-            )}
-
-            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2 text-xs text-slate-600">
-              <p className="font-bold text-slate-800">{t('bookingPayment.instructionTitle')}</p>
-              <p>{t('bookingPayment.instructionStep1')}</p>
-              <p>{t('bookingPayment.instructionStep2')}</p>
-              <p className="text-[11px] text-slate-500 mt-2">{t('bookingPayment.referenceLabel')}</p>
-              <p className="font-bold text-slate-800">{booking.qrPaymentCode}</p>
-            </div>
-
-            {booking.cardPaymentAvailable && (
+            {showMethods ? (
               <div className="space-y-3">
-                <div className="flex items-center gap-3 text-xs text-slate-400">
-                  <span className="h-px flex-1 bg-slate-200" />
-                  <span>{t('bookingPayment.cardDivider')}</span>
-                  <span className="h-px flex-1 bg-slate-200" />
-                </div>
-                <button
-                  type="button"
-                  onClick={payByCard}
-                  disabled={openingCard}
-                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl gradient-bg text-white font-bold text-sm disabled:opacity-60"
-                >
-                  {openingCard ? <Loader2 className="w-4 h-4 animate-spin" /> : <CreditCard className="w-4 h-4" />}
-                  <span>{openingCard ? t('bookingPayment.cardOpening') : t('bookingPayment.cardButton')}</span>
-                </button>
-                <p className="text-[11px] text-center text-slate-500">{t('bookingPayment.cardNote')}</p>
+                <p className="text-sm font-bold text-slate-800 text-center">{t('bookingPayment.methodTitle')}</p>
+                {methods.map(({ key, Icon, title, note, onClick }) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={onClick}
+                    disabled={openingMethod !== null}
+                    className="w-full flex items-center gap-4 p-4 rounded-2xl border border-slate-200 bg-white text-left hover:border-indigo-500 transition-colors disabled:opacity-60"
+                  >
+                    {openingMethod === key ? (
+                      <Loader2 className="w-6 h-6 shrink-0 animate-spin text-indigo-600" />
+                    ) : (
+                      <Icon className="w-6 h-6 shrink-0 text-indigo-600" />
+                    )}
+                    <span>
+                      <span className="block text-sm font-bold text-slate-900">{title}</span>
+                      <span className="block text-xs text-slate-500">{note}</span>
+                    </span>
+                  </button>
+                ))}
               </div>
-            )}
+            ) : (
+              <>
+                <div className="flex justify-center p-4 bg-slate-50 rounded-2xl border border-slate-200">
+                  <img src={booking.qrImageBase64} alt="QR" className="w-56 h-56 object-contain" />
+                </div>
 
-            <div className="flex items-center justify-center gap-2 text-xs text-slate-500">
-              <Loader2 className="w-4 h-4 animate-spin text-indigo-500" />
-              <span>{t('bookingPayment.waitingForPayment')}</span>
-            </div>
+                <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2 text-xs text-slate-600">
+                  <p className="font-bold text-slate-800">{t('bookingPayment.instructionTitle')}</p>
+                  <p>{t('bookingPayment.instructionStep1')}</p>
+                  <p>{t('bookingPayment.instructionStep2')}</p>
+                  <p className="text-[11px] text-slate-500 mt-2">{t('bookingPayment.referenceLabel')}</p>
+                  <p className="font-bold text-slate-800">{booking.qrPaymentCode}</p>
+                </div>
+
+                <div className="flex items-center justify-center gap-2 text-xs text-slate-500">
+                  <Loader2 className="w-4 h-4 animate-spin text-indigo-500" />
+                  <span>{t('bookingPayment.waitingForPayment')}</span>
+                </div>
+
+                {booking.cardPaymentAvailable && (
+                  <div className="text-center">
+                    <button
+                      type="button"
+                      onClick={() => setChoosingAgain(true)}
+                      className="text-xs font-bold text-indigo-600 hover:underline"
+                    >
+                      {t('bookingPayment.changeMethod')}
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
           </>
         )}
 

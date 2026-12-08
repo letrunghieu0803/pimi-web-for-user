@@ -4,6 +4,19 @@ Nhật ký các đợt phát triển tính năng (mới nhất ở trên cùng).
 
 ---
 
+## 2026-12-08 — Trang thanh toán: chọn chuyển khoản hoặc thẻ trước
+
+**Vì sao:** Trang luôn hiện QR chuyển khoản trước, nút trả thẻ nằm phụ bên dưới.
+
+**Thay đổi:**
+- Đặt phòng gửi `choosePaymentLater`; trang thanh toán hiện 2 lựa chọn, chọn xong mới gọi API tương ứng (`bank-transfer` hoặc `card-payment`). Đang xem QR có nút "Chọn phương thức khác".
+- Đơn chỉ chuyển khoản được vẫn hiện QR ngay.
+- Chữ báo hết hạn/lỗi không còn nhắc "quét mã QR"; sửa một câu ở mục 6 Chính sách bảo mật cho đúng luồng mới.
+
+**Đã kiểm tra:** tsc + build sạch; thử trên trình duyệt với backend local và 9Pay giả (đặt phòng → chọn chuyển khoản → đổi sang thẻ).
+
+**Cần làm:** deploy sau backend (backend cũ từ chối trường mới).
+
 ## 2026-12-08 — Chính sách bảo mật bản 2.1: bổ sung thanh toán qua 9Pay
 
 **Thay đổi:** trang Chính sách bảo mật nêu 9Pay ở mục 2, 3, 4, 5, 6, 12 (dữ liệu gửi cho 9Pay, thẻ nhập trên trang 9Pay, hoàn tiền); phiên bản 2.1, hiệu lực 08/12/2026 (`PRIVACY_VERSION`). Điều khoản vẫn 2.0 và chưa sửa.

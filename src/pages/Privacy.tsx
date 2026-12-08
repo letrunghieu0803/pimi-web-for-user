@@ -132,7 +132,7 @@ export const Privacy: React.FC = () => {
         <LegalSection icon={Wallet} title="6. Thanh Toán Và Việc Giữ Hộ Tiền">
           <p>Khi Bạn thanh toán đặt phòng ngắn hạn qua mã QR hoặc bằng thẻ, tiền được thu <strong>cho Pimi</strong> trước (chuyển vào tài khoản ngân hàng của Pimi, hoặc qua cổng thanh toán 9Pay rồi chuyển về Pimi) — không chuyển thẳng cho Chủ nhà.</p>
           <ol className="list-decimal pl-5 space-y-1">
-            <li>Sau khi Bạn xác nhận đặt phòng, hệ thống tạo mã QR chuyển khoản (VietQR) với số tiền và nội dung riêng cho đơn, có thời hạn thanh toán — quá hạn đơn tự hết hạn.</li>
+            <li>Khi Bạn chọn chuyển khoản ngân hàng, hệ thống tạo mã QR chuyển khoản (VietQR) với số tiền và nội dung riêng cho đơn. Đơn đặt phòng có thời hạn thanh toán — quá hạn đơn tự hết hạn.</li>
             <li>Nếu đơn hỗ trợ thanh toán thẻ, Bạn có thể trả bằng thẻ quốc tế (Visa, Mastercard, JCB) trên trang của 9Pay. Pimi chỉ nhận kết quả giao dịch, loại thẻ và số thẻ đã che.</li>
             <li>Khi ngân hàng hoặc cổng thanh toán báo đã nhận tiền, đơn chuyển sang "Đã thanh toán" — số tiền này được <strong>Pimi giữ hộ cho Chủ nhà</strong> đến khi nhận phòng.</li>
             <li>Sau khi nhận phòng được xác nhận, Pimi đối soát và chuyển phần còn lại cho Chủ nhà, đã trừ hoa hồng (và đã tính voucher nếu có). Để chuyển khoản cho Chủ nhà, Pimi dùng thông tin tài khoản ngân hàng Chủ nhà đã cung cấp.</li>

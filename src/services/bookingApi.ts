@@ -112,7 +112,8 @@ export interface BookingTimePayload {
 
 export const bookingApi = {
   createBooking: (rentRoomId: string, time: BookingTimePayload) => {
-    return axiosClient.post('/v1/bookings', { rentRoomId, ...time });
+    // choosePaymentLater: chưa tạo giao dịch nào, trang thanh toán cho khách chọn phương thức trước.
+    return axiosClient.post('/v1/bookings', { rentRoomId, ...time, choosePaymentLater: true });
   },
 
   getQuote: (rentRoomId: string, time: BookingTimePayload) => {
@@ -135,6 +136,11 @@ export const bookingApi = {
 
   getOne: (id: string) => {
     return axiosClient.get(`/v1/bookings/${id}`);
+  },
+
+  // Khách chọn chuyển khoản: tạo QR (nếu chưa có) và trả về đơn.
+  createBankTransfer: (id: string) => {
+    return axiosClient.post(`/v1/bookings/${id}/bank-transfer`);
   },
 
   // Link trang nhập thẻ của 9Pay cho đơn đang chờ thanh toán.

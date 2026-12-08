@@ -1,7 +1,7 @@
 {
-  "000309": "Đơn này hiện không thanh toán được bằng thẻ, vui lòng quét mã QR để chuyển khoản",
+  "000309": "Đơn này hiện không thanh toán được bằng thẻ, vui lòng chọn chuyển khoản ngân hàng",
   "000310": "Đơn đặt phòng không còn chờ thanh toán",
-  "000311": "Bạn đã mở trang thanh toán thẻ quá nhiều lần cho đơn này, vui lòng quét mã QR để chuyển khoản",
+  "000311": "Bạn đã mở trang thanh toán thẻ quá nhiều lần cho đơn này, vui lòng chọn chuyển khoản ngân hàng",
   "000312": "Kết quả thanh toán không hợp lệ",
   "000001": "Vui lòng nhập cả tên đăng nhập và mật khẩu",
   "000002": "Cần cung cấp ít nhất địa chỉ email",
