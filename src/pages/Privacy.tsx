@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import { Seo } from '@/components/common/Seo';
 import { LegalContactList, LegalSection } from '@/components/legal/LegalSection';
-import { CONTACT, CONTACT_MAILTO_HREF, LEGAL_VERSION } from '@/constants/contact';
+import { CONTACT, CONTACT_MAILTO_HREF, PRIVACY_VERSION } from '@/constants/contact';
 
 export const Privacy: React.FC = () => {
   const { t } = useTranslation();
@@ -37,7 +37,7 @@ export const Privacy: React.FC = () => {
           {t('privacy.title')}
         </h1>
         <p className="text-xs text-slate-500">
-          Ngày hiệu lực: {LEGAL_VERSION.effectiveDate} · Phiên bản {LEGAL_VERSION.version} · {CONTACT.companyName}
+          Ngày hiệu lực: {PRIVACY_VERSION.effectiveDate} · Phiên bản {PRIVACY_VERSION.version} · {CONTACT.companyName}
         </p>
         <p className="text-sm text-slate-600 leading-relaxed">
           Tài liệu này giải thích Pimi thu thập, sử dụng, chia sẻ và bảo vệ thông tin cá nhân của Người thuê, Chủ nhà và các đối tác như thế nào — áp dụng cho website, ứng dụng di động và mọi dịch vụ mang thương hiệu Pimi. Bằng việc tạo tài khoản hoặc tiếp tục sử dụng Pimi, Bạn xác nhận đã đọc và đồng ý với Chính sách này cùng{' '}
@@ -73,7 +73,7 @@ export const Privacy: React.FC = () => {
           </ul>
           <p className="font-semibold text-slate-800">Thông tin phát sinh khi Bạn dùng dịch vụ:</p>
           <ul className="list-disc pl-5 space-y-1">
-            <li>Lịch sử đặt lịch xem phòng, đặt phòng, hoá đơn, voucher đã dùng, trạng thái thanh toán và hoàn tiền, mã tham chiếu giao dịch ngân hàng, lịch sử thông báo.</li>
+            <li>Lịch sử đặt lịch xem phòng, đặt phòng, hoá đơn, voucher đã dùng, trạng thái thanh toán và hoàn tiền, mã tham chiếu giao dịch ngân hàng và cổng thanh toán, lịch sử thông báo. Khi Bạn trả bằng thẻ: loại thẻ và số thẻ đã được che (chỉ còn vài số đầu và 4 số cuối).</li>
           </ul>
           <p className="font-semibold text-slate-800">Thông tin kỹ thuật &amp; quyền truy cập thiết bị:</p>
           <ul className="list-disc pl-5 space-y-1">
@@ -87,7 +87,7 @@ export const Privacy: React.FC = () => {
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>Trực tiếp từ Bạn:</strong> khi đăng ký, cập nhật hồ sơ, đăng tin, đặt lịch/đặt phòng, gửi đánh giá/tố cáo, liên hệ hỗ trợ.</li>
             <li><strong>Tự động:</strong> qua thiết bị/trình duyệt khi dùng Nền tảng (vị trí nếu Bạn cho phép, token thông báo, nhật ký hệ thống).</li>
-            <li><strong>Từ người dùng khác và đối tác:</strong> ví dụ Chủ nhà nhập thông tin người ở cùng khi tạo hợp đồng; một bên đánh giá/tố cáo liên quan đến Bạn; ngân hàng/đối tác thanh toán báo về giao dịch chuyển tiền vào tài khoản Pimi.</li>
+            <li><strong>Từ người dùng khác và đối tác:</strong> ví dụ Chủ nhà nhập thông tin người ở cùng khi tạo hợp đồng; một bên đánh giá/tố cáo liên quan đến Bạn; ngân hàng và đối tác thanh toán (Tingee, 9Pay) báo về kết quả giao dịch chuyển khoản, thanh toán thẻ và hoàn tiền.</li>
           </ul>
         </LegalSection>
 
@@ -96,7 +96,7 @@ export const Privacy: React.FC = () => {
           <ul className="list-disc pl-5 space-y-1">
             <li><strong>Vận hành tài khoản &amp; xác thực:</strong> tạo, bảo mật, khôi phục tài khoản; phát hiện đăng nhập bất thường.</li>
             <li><strong>Kết nối cung — cầu:</strong> hiển thị tin đăng phù hợp, xử lý lịch xem phòng, đặt phòng, lập hợp đồng dài hạn.</li>
-            <li><strong>Xử lý thanh toán:</strong> tạo mã QR, đối soát giao dịch ngân hàng, áp dụng voucher, tính hoa hồng, chi trả cho Chủ nhà, hoàn tiền, xuất hoá đơn.</li>
+            <li><strong>Xử lý thanh toán:</strong> tạo mã QR, thanh toán bằng thẻ quốc tế qua cổng 9Pay, đối soát giao dịch, áp dụng voucher, tính hoa hồng, chi trả cho Chủ nhà, hoàn tiền, xuất hoá đơn.</li>
             <li><strong>Xác minh danh tính:</strong> giảm rủi ro lừa đảo, tin giả, tài khoản ảo — cho cả Người thuê lẫn Chủ nhà.</li>
             <li><strong>An toàn cộng đồng:</strong> xử lý tố cáo, khoá tài khoản vi phạm, điều tra gian lận, lưu bằng chứng phục vụ tranh chấp.</li>
             <li><strong>Thông báo dịch vụ:</strong> thông báo đẩy, email, tin nhắn Zalo về trạng thái lịch hẹn, đặt phòng, hoá đơn, kết quả xác minh, cảnh báo bảo mật.</li>
@@ -113,6 +113,7 @@ export const Privacy: React.FC = () => {
             <li><strong>Amazon Web Services (AWS S3):</strong> lưu ảnh phòng, ảnh hợp đồng, ảnh giấy tờ xác minh. Ảnh giấy tờ/hợp đồng ở chế độ riêng tư, chỉ truy cập qua đường dẫn có chữ ký, thời hạn ngắn.</li>
             <li><strong>Google Gemini (AI):</strong> hỗ trợ đọc thông tin từ ảnh giấy tờ để nhân sự duyệt nhanh hơn, hỗ trợ viết nội dung tin đăng và nhập liệu hàng loạt từ bảng tính. Kết quả AI luôn được người kiểm tra lại; hệ thống không tự động phê duyệt hồ sơ xác minh.</li>
             <li><strong>Tingee và ngân hàng liên kết:</strong> tạo mã QR thanh toán, nhận thông báo và đối soát giao dịch chuyển tiền vào tài khoản của Pimi (số tiền, nội dung chuyển khoản, thời điểm, thông tin tài khoản chuyển).</li>
+            <li><strong>9Pay (cổng thanh toán trung gian), tổ chức thẻ và ngân hàng:</strong> tạo giao dịch chuyển khoản hoặc thanh toán thẻ và xác nhận kết quả (mã đơn, số tiền, nội dung thanh toán; địa chỉ IP khi tạo giao dịch chuyển khoản); khi hoàn tiền về tài khoản ngân hàng thì gửi thêm tên ngân hàng, số tài khoản và tên chủ tài khoản Bạn đã khai. Thông tin thẻ (số thẻ, ngày hết hạn, mã CVV, mã OTP) Bạn nhập trực tiếp trên trang của 9Pay — Pimi không thu thập các thông tin này.</li>
             <li><strong>Zalo (ZNS):</strong> gửi tin nhắn thông báo dịch vụ tới số điện thoại của Bạn (ví dụ xác nhận lịch xem phòng). Đây là tin nhắn giao dịch, không phải quảng cáo.</li>
             <li><strong>Firebase Cloud Messaging (Google):</strong> gửi thông báo đẩy (token thiết bị, nội dung thông báo).</li>
             <li><strong>Dịch vụ email (SMTP):</strong> gửi email xác thực, mã OTP, khôi phục mật khẩu và thông báo giao dịch.</li>
@@ -129,15 +130,16 @@ export const Privacy: React.FC = () => {
         </LegalSection>
 
         <LegalSection icon={Wallet} title="6. Thanh Toán Và Việc Giữ Hộ Tiền">
-          <p>Khi Bạn thanh toán đặt phòng ngắn hạn qua mã QR trong ứng dụng, tiền được chuyển <strong>vào tài khoản ngân hàng của Pimi</strong> trước — không chuyển thẳng cho Chủ nhà.</p>
+          <p>Khi Bạn thanh toán đặt phòng ngắn hạn qua mã QR hoặc bằng thẻ, tiền được thu <strong>cho Pimi</strong> trước (chuyển vào tài khoản ngân hàng của Pimi, hoặc qua cổng thanh toán 9Pay rồi chuyển về Pimi) — không chuyển thẳng cho Chủ nhà.</p>
           <ol className="list-decimal pl-5 space-y-1">
             <li>Sau khi Bạn xác nhận đặt phòng, hệ thống tạo mã QR chuyển khoản (VietQR) với số tiền và nội dung riêng cho đơn, có thời hạn thanh toán — quá hạn đơn tự hết hạn.</li>
-            <li>Khi ngân hàng báo đã nhận tiền, đơn chuyển sang "Đã thanh toán" — số tiền này được <strong>Pimi giữ hộ cho Chủ nhà</strong> đến khi nhận phòng.</li>
+            <li>Nếu đơn hỗ trợ thanh toán thẻ, Bạn có thể trả bằng thẻ quốc tế (Visa, Mastercard, JCB) trên trang của 9Pay. Pimi chỉ nhận kết quả giao dịch, loại thẻ và số thẻ đã che.</li>
+            <li>Khi ngân hàng hoặc cổng thanh toán báo đã nhận tiền, đơn chuyển sang "Đã thanh toán" — số tiền này được <strong>Pimi giữ hộ cho Chủ nhà</strong> đến khi nhận phòng.</li>
             <li>Sau khi nhận phòng được xác nhận, Pimi đối soát và chuyển phần còn lại cho Chủ nhà, đã trừ hoa hồng (và đã tính voucher nếu có). Để chuyển khoản cho Chủ nhà, Pimi dùng thông tin tài khoản ngân hàng Chủ nhà đã cung cấp.</li>
-            <li>Khi Bạn huỷ đơn đã thanh toán, tiền hoàn (nếu có) được chuyển về tài khoản Bạn đã khai trong yêu cầu huỷ.</li>
+            <li>Khi Bạn huỷ đơn đã thanh toán, tiền hoàn (nếu có) được chuyển về tài khoản Bạn đã khai trong yêu cầu huỷ; đơn trả bằng thẻ được hoàn về chính thẻ đó. Đơn đã trả qua 9Pay có thể được hoàn qua 9Pay.</li>
             <li>Hoá đơn thuê dài hạn có thể thanh toán qua mã QR vào tài khoản Pimi hoặc ghi nhận tiền mặt trực tiếp nếu hợp đồng chọn như vậy; khoản này hiện không bị trừ hoa hồng.</li>
           </ol>
-          <p>Quy định huỷ và hoàn tiền xem tại <Link to="/terms" className="text-indigo-600 font-bold hover:underline">Điều khoản sử dụng</Link>, mục "Huỷ đơn, hoàn tiền &amp; tranh chấp". Pimi không lưu số thẻ ngân hàng của Bạn.</p>
+          <p>Quy định huỷ và hoàn tiền xem tại <Link to="/terms" className="text-indigo-600 font-bold hover:underline">Điều khoản sử dụng</Link>, mục "Huỷ đơn, hoàn tiền &amp; tranh chấp". Pimi không lưu số thẻ đầy đủ, ngày hết hạn hay mã CVV của Bạn.</p>
         </LegalSection>
 
         <LegalSection icon={Lock} title="7. Bảo Mật Thông Tin">
@@ -190,7 +192,7 @@ export const Privacy: React.FC = () => {
         </LegalSection>
 
         <LegalSection icon={Globe2} title="12. Lưu Trữ Và Chuyển Dữ Liệu">
-          <p>Dữ liệu được lưu trên hạ tầng máy chủ và lưu trữ đám mây do Pimi lựa chọn nhà cung cấp (hiện gồm AWS), có thể đặt tại trung tâm dữ liệu trong hoặc ngoài lãnh thổ Việt Nam tuỳ cấu hình từng thời điểm. Một số nhà cung cấp ở mục 5 (như Google, AWS) xử lý dữ liệu ngoài Việt Nam; khi đó chúng tôi yêu cầu bên xử lý áp dụng biện pháp bảo vệ tương đương chính sách này và tuân thủ quy định pháp luật hiện hành về chuyển dữ liệu cá nhân xuyên biên giới.</p>
+          <p>Dữ liệu được lưu trên hạ tầng máy chủ và lưu trữ đám mây do Pimi lựa chọn nhà cung cấp (hiện gồm AWS), có thể đặt tại trung tâm dữ liệu trong hoặc ngoài lãnh thổ Việt Nam tuỳ cấu hình từng thời điểm. Một số nhà cung cấp ở mục 5 (như Google, AWS) xử lý dữ liệu ngoài Việt Nam; khi Bạn trả bằng thẻ quốc tế, tổ chức thẻ cũng có thể xử lý dữ liệu giao dịch ở nước ngoài; khi đó chúng tôi yêu cầu bên xử lý áp dụng biện pháp bảo vệ tương đương chính sách này và tuân thủ quy định pháp luật hiện hành về chuyển dữ liệu cá nhân xuyên biên giới.</p>
         </LegalSection>
 
         <LegalSection icon={RefreshCw} title="13. Thay Đổi Chính Sách">

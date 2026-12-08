@@ -4,6 +4,14 @@ Nhật ký các đợt phát triển tính năng (mới nhất ở trên cùng).
 
 ---
 
+## 2026-12-08 — Chính sách bảo mật bản 2.1: bổ sung thanh toán qua 9Pay
+
+**Thay đổi:** trang Chính sách bảo mật nêu 9Pay ở mục 2, 3, 4, 5, 6, 12 (dữ liệu gửi cho 9Pay, thẻ nhập trên trang 9Pay, hoàn tiền); phiên bản 2.1, hiệu lực 08/12/2026 (`PRIVACY_VERSION`). Điều khoản vẫn 2.0 và chưa sửa.
+
+**Đã kiểm tra:** mở trang `/privacy` local.
+
+**Lưu ý:** deploy cùng backend (người dùng được yêu cầu đồng ý lại).
+
 ## 2026-12-08 — Trả đặt phòng bằng thẻ qua 9Pay
 
 **Thay đổi:**

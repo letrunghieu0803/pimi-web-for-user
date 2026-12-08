@@ -12,8 +12,14 @@ export const CONTACT = {
 export const CONTACT_TEL_HREF = `tel:${CONTACT.phone}`;
 export const CONTACT_MAILTO_HREF = `mailto:${CONTACT.email}`;
 
-// Ngày hiệu lực + phiên bản của Điều khoản sử dụng / Chính sách bảo mật hiện hành.
+// Ngày hiệu lực + phiên bản của Điều khoản sử dụng hiện hành.
 export const LEGAL_VERSION = {
   effectiveDate: '14/11/2026',
   version: '2.0',
+} as const;
+
+// Chính sách bảo mật có phiên bản riêng — phải khớp PRIVACY_POLICY trong bff-for-pimi/src/common/legal-versions.ts.
+export const PRIVACY_VERSION = {
+  effectiveDate: '08/12/2026',
+  version: '2.1',
 } as const;
