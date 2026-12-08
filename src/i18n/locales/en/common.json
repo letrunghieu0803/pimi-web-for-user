@@ -352,7 +352,29 @@
     "invalidLink": "Invalid link",
     "backToHome": "Back to home"
   },
+  "paymentResult": {
+    "title": "Payment result",
+    "checking": "Confirming the result with 9Pay...",
+    "successTitle": "Payment successful!",
+    "successText": "Pimi has received the payment for your booking.",
+    "receivedTitle": "Payment received, booking under review",
+    "receivedText": "Pimi will contact you. Please do not pay again.",
+    "pendingTitle": "Your payment is being processed",
+    "pendingText": "9Pay is verifying the transaction. Please do not pay again; the booking updates once there is a result.",
+    "failedTitle": "Payment failed",
+    "failedText": "You can try another card or scan the QR code to pay by bank transfer.",
+    "incompleteTitle": "Payment not completed",
+    "incompleteText": "Your booking is held until the payment window ends.",
+    "errorTitle": "We could not confirm the result",
+    "errorText": "If your card was charged, the booking updates within a few minutes. Please check the booking before paying again.",
+    "viewBooking": "View booking",
+    "appHint": "If you booked in the Pimi app, go back to the app."
+  },
   "bookingPayment": {
+    "cardDivider": "or",
+    "cardButton": "Pay by Visa / Mastercard / JCB",
+    "cardOpening": "Opening the payment page...",
+    "cardNote": "You enter your card details on the 9Pay page. Pimi never stores your card number.",
     "title": "Booking Payment",
     "notFound": "Booking not found",
     "countdownLabel": "Time left to pay",
@@ -934,6 +956,7 @@
     "closeButton": "Got it"
   },
   "bookingCancel": {
+    "cardRefundNote": "This booking was paid by card, so the refund goes back to that card. The account below is only used if the card refund fails.",
     "title": "Cancel booking",
     "loadError": "Could not load cancellation details.",
     "cannotCancel": "This booking can no longer be cancelled (checked in, cancelled or expired).",

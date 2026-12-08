@@ -24,6 +24,8 @@ export interface Booking {
   voucherCode?: string | null;
   listAmount?: string | number | null;
   discountAmount?: string | number;
+  // Đơn đang chờ và được trả bằng thẻ quốc tế qua 9Pay.
+  cardPaymentAvailable?: boolean;
   [key: string]: unknown;
 }
 
@@ -56,6 +58,8 @@ export interface CancelPreview {
   mode: 'IMMEDIATE' | 'REQUEST' | null;
   suggestion: { policy: string; percent: number; amount: number } | null;
   rules: Array<{ key: string; percent: number }>;
+  // Đơn trả bằng thẻ: tiền hoàn về thẻ.
+  paidByCard?: boolean;
 }
 
 export interface CancelBookingPayload {
@@ -131,6 +135,16 @@ export const bookingApi = {
 
   getOne: (id: string) => {
     return axiosClient.get(`/v1/bookings/${id}`);
+  },
+
+  // Link trang nhập thẻ của 9Pay cho đơn đang chờ thanh toán.
+  createCardPayment: (id: string) => {
+    return axiosClient.post(`/v1/bookings/${id}/card-payment`);
+  },
+
+  // Xác nhận kết quả 9Pay gắn trên link trả về (không cần đăng nhập).
+  confirmCardReturn: (result: string, checksum: string) => {
+    return axiosClient.post('/v1/payments/webhook/9pay/return', { result, checksum });
   },
 
   getCancelPreview: (id: string) => {

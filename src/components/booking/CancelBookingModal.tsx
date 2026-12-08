@@ -122,6 +122,9 @@ export const CancelBookingModal: React.FC<CancelBookingModalProps> = ({ bookingI
 
                 <div className="space-y-3">
                   <p className="text-xs font-bold text-slate-800">{t('bookingCancel.bankTitle')}</p>
+                  {preview.paidByCard && (
+                    <p className="text-[11px] text-indigo-700 font-semibold">{t('bookingCancel.cardRefundNote')}</p>
+                  )}
                   <input
                     value={bankName}
                     onChange={(e) => setBankName(e.target.value)}

@@ -1,4 +1,8 @@
 {
+  "000309": "This booking cannot be paid by card right now. Please scan the QR code to pay by bank transfer",
+  "000310": "This booking is no longer awaiting payment",
+  "000311": "The card payment page was opened too many times for this booking. Please scan the QR code instead",
+  "000312": "Invalid payment result",
   "000001": "Please enter both username and password",
   "000002": "You must provide at least an email address",
   "000003": "This email is already in use",

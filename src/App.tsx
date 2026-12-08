@@ -42,6 +42,9 @@ const BookingHistory = lazy(() =>
 const BookingPayment = lazy(() =>
   import('@/pages/BookingPayment').then((m) => ({ default: m.BookingPayment })),
 );
+const PaymentResult = lazy(() =>
+  import('@/pages/PaymentResult').then((m) => ({ default: m.PaymentResult })),
+);
 const TenantAppointments = lazy(() =>
   import('@/pages/TenantAppointments').then((m) => ({ default: m.TenantAppointments })),
 );
@@ -108,6 +111,8 @@ export const App: React.FC = () => {
                           <Route path="/profile" element={<Profile />} />
                           <Route path="/bookings" element={<BookingHistory />} />
                           <Route path="/payment/:bookingId" element={<BookingPayment />} />
+                          {/* Public — 9Pay đưa khách về đây sau khi nhập thẻ */}
+                          <Route path="/payment-result/:bookingId" element={<PaymentResult />} />
                           <Route path="/appointments" element={<TenantAppointments />} />
                           <Route path="/notifications" element={<NotificationsPage />} />
                           <Route path="/favorites" element={<FavoriteRooms />} />

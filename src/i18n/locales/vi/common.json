@@ -352,7 +352,29 @@
     "invalidLink": "Liên kết không hợp lệ",
     "backToHome": "Về trang chủ"
   },
+  "paymentResult": {
+    "title": "Kết quả thanh toán",
+    "checking": "Đang xác nhận kết quả với 9Pay...",
+    "successTitle": "Thanh toán thành công!",
+    "successText": "Pimi đã nhận tiền cho đơn đặt phòng của bạn.",
+    "receivedTitle": "Đã nhận tiền, đơn đang được xử lý",
+    "receivedText": "Pimi sẽ liên hệ bạn. Vui lòng không thanh toán lại.",
+    "pendingTitle": "Giao dịch đang được xử lý",
+    "pendingText": "9Pay đang xác minh giao dịch. Vui lòng không thanh toán lại, đơn sẽ tự cập nhật khi có kết quả.",
+    "failedTitle": "Thanh toán không thành công",
+    "failedText": "Bạn có thể thử lại bằng thẻ khác hoặc quét mã QR để chuyển khoản.",
+    "incompleteTitle": "Bạn chưa hoàn tất thanh toán",
+    "incompleteText": "Đơn vẫn được giữ cho đến khi hết thời gian thanh toán.",
+    "errorTitle": "Chưa xác nhận được kết quả",
+    "errorText": "Nếu thẻ đã bị trừ tiền, đơn sẽ tự cập nhật sau ít phút. Vui lòng kiểm tra lại đơn trước khi thanh toán lần nữa.",
+    "viewBooking": "Xem đơn đặt phòng",
+    "appHint": "Nếu bạn đặt phòng trên ứng dụng Pimi, hãy quay lại ứng dụng."
+  },
   "bookingPayment": {
+    "cardDivider": "hoặc",
+    "cardButton": "Thanh toán bằng thẻ Visa / Mastercard / JCB",
+    "cardOpening": "Đang mở trang thanh toán...",
+    "cardNote": "Bạn nhập thông tin thẻ trên trang của 9Pay. Pimi không lưu số thẻ của bạn.",
     "title": "Thanh toán đặt phòng",
     "notFound": "Không tìm thấy đơn đặt phòng",
     "countdownLabel": "Thời gian còn lại để thanh toán",
@@ -934,6 +956,7 @@
     "closeButton": "Đã hiểu"
   },
   "bookingCancel": {
+    "cardRefundNote": "Đơn này trả bằng thẻ: tiền hoàn sẽ về đúng thẻ đó. Tài khoản bên dưới chỉ dùng khi không hoàn được về thẻ.",
     "title": "Huỷ đặt phòng",
     "loadError": "Không tải được thông tin huỷ đơn.",
     "cannotCancel": "Đơn này không thể huỷ ở trạng thái hiện tại (đã nhận phòng, đã huỷ hoặc đã hết hạn).",

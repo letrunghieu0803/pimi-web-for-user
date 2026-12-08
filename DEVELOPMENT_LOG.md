@@ -4,6 +4,18 @@ Nhật ký các đợt phát triển tính năng (mới nhất ở trên cùng).
 
 ---
 
+## 2026-12-08 — Trả đặt phòng bằng thẻ qua 9Pay
+
+**Thay đổi:**
+- Trang thanh toán có nút trả bằng thẻ (khi đơn báo `cardPaymentAvailable`), mở trang nhập thẻ của 9Pay.
+- Trang công khai `/payment-result/:bookingId` xác minh kết quả khi 9Pay đưa trình duyệt về.
+- Hộp huỷ đơn báo tiền hoàn về thẻ nếu đơn trả bằng thẻ.
+- Thêm `vercel.json` rewrite SPA: mở thẳng đường dẫn con trên Vercel bị 404.
+
+**Đã kiểm tra:** tsc + build sạch; thử trên trình duyệt với backend local và khoá giả.
+
+**Cần làm:** deploy cùng backend; thử thẻ thật trên sandbox.
+
 ## 2026-12-01 — Thẻ phòng: mốc thời gian không kèm chữ "Đăng"
 
 **Thay đổi:** Nhãn trên ảnh thẻ phòng chỉ còn mốc thời gian: "7 ngày trước", "3 giờ trước", "5 phút trước", "Vừa xong" (trước: "Đăng 7 ngày trước", "Vừa đăng"); en: "7d ago", "Just now". Đồng bộ với app.

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ChevronLeft, CheckCircle2, AlertTriangle, Loader2 } from 'lucide-react';
+import { ChevronLeft, CheckCircle2, AlertTriangle, CreditCard, Loader2 } from 'lucide-react';
 import { bookingApi, Booking } from '@/services/bookingApi';
 import { getApiErrorMessage } from '@/utils/apiError';
 import { Seo } from '@/components/common/Seo';
@@ -31,6 +31,7 @@ export const BookingPayment: React.FC = () => {
   const [error, setError] = useState('');
   const [showCancel, setShowCancel] = useState(false);
   const [remainingMs, setRemainingMs] = useState(0);
+  const [openingCard, setOpeningCard] = useState(false);
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const countdownRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -46,6 +47,25 @@ export const BookingPayment: React.FC = () => {
       setLoading(false);
     }
   };
+
+  const payByCard = async () => {
+    if (!bookingId) return;
+    setOpeningCard(true);
+    try {
+      const res: any = await bookingApi.createCardPayment(bookingId);
+      window.location.assign((res?.data || res).paymentUrl);
+    } catch (err) {
+      toast.error(getApiErrorMessage(err));
+      setOpeningCard(false);
+    }
+  };
+
+  // Bấm "Back" từ trang 9Pay, trình duyệt có thể khôi phục trang này nguyên trạng thái "đang mở".
+  useEffect(() => {
+    const reset = () => setOpeningCard(false);
+    window.addEventListener('pageshow', reset);
+    return () => window.removeEventListener('pageshow', reset);
+  }, []);
 
   useEffect(() => {
     fetchBooking();
@@ -172,6 +192,26 @@ export const BookingPayment: React.FC = () => {
               <p className="text-[11px] text-slate-500 mt-2">{t('bookingPayment.referenceLabel')}</p>
               <p className="font-bold text-slate-800">{booking.qrPaymentCode}</p>
             </div>
+
+            {booking.cardPaymentAvailable && (
+              <div className="space-y-3">
+                <div className="flex items-center gap-3 text-xs text-slate-400">
+                  <span className="h-px flex-1 bg-slate-200" />
+                  <span>{t('bookingPayment.cardDivider')}</span>
+                  <span className="h-px flex-1 bg-slate-200" />
+                </div>
+                <button
+                  type="button"
+                  onClick={payByCard}
+                  disabled={openingCard}
+                  className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl gradient-bg text-white font-bold text-sm disabled:opacity-60"
+                >
+                  {openingCard ? <Loader2 className="w-4 h-4 animate-spin" /> : <CreditCard className="w-4 h-4" />}
+                  <span>{openingCard ? t('bookingPayment.cardOpening') : t('bookingPayment.cardButton')}</span>
+                </button>
+                <p className="text-[11px] text-center text-slate-500">{t('bookingPayment.cardNote')}</p>
+              </div>
+            )}
 
             <div className="flex items-center justify-center gap-2 text-xs text-slate-500">
               <Loader2 className="w-4 h-4 animate-spin text-indigo-500" />
