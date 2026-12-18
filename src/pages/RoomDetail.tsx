@@ -504,6 +504,29 @@ export const RoomDetail: React.FC = () => {
             )}
           </div>
 
+          {/* Giá gồm/chưa gồm dịch vụ + chi phí thêm, theo loại hình đang xem */}
+          {(() => {
+            const included =
+              viewTerm === 'SHORT_TERM' ? room.shortTermPriceIncludesServices : room.longTermPriceIncludesServices;
+            const note = viewTerm === 'SHORT_TERM' ? room.shortTermExtraCostsNote : room.longTermExtraCostsNote;
+            if (typeof included !== 'boolean' && !note) return null;
+            return (
+              <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200/70 space-y-1">
+                {typeof included === 'boolean' && (
+                  <p className="text-sm font-bold text-slate-800">
+                    {included ? t('roomDetail.priceIncludesServices') : t('roomDetail.priceExcludesServices')}
+                  </p>
+                )}
+                {note && (
+                  <p className="text-xs text-slate-600 whitespace-pre-line">
+                    <span className="font-semibold">{t('roomDetail.extraCostsLabel')}: </span>
+                    {note}
+                  </p>
+                )}
+              </div>
+            );
+          })()}
+
           {/* Key Specifications Grid */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 bg-slate-50 rounded-3xl border border-slate-200/80">
             <div className="space-y-1">
@@ -596,7 +619,7 @@ export const RoomDetail: React.FC = () => {
                     <div>
                       <p className="text-sm font-bold text-slate-800">{svc.name}</p>
                       <p className="text-xs text-emerald-600 font-semibold">
-                        {svc.price !== undefined ? `${formatMoney(svc.price)} ${t('roomDetail.currency')}` : t('roomDetail.contactOwner')}
+                        {svc.price !== undefined ? `${formatMoney(svc.price)} ${t('roomDetail.currency')}${svc.pricingType === 'PER_PERSON' ? t('roomDetail.perPersonSuffix') : ''}` : t('roomDetail.contactOwner')}
                       </p>
                       {svc.note && <p className="text-[11px] text-slate-400 mt-0.5">{svc.note}</p>}
                     </div>

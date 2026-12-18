@@ -267,6 +267,10 @@
     "toastResendSuccess": "A new verification OTP has been sent to your email!"
   },
   "roomDetail": {
+    "priceIncludesServices": "Price includes service fees",
+    "priceExcludesServices": "Price does not include service fees",
+    "extraCostsLabel": "Extra costs",
+    "perPersonSuffix": "/person",
     "shortTermPrice": "Short-term price",
     "longTermPrice": "Long-term price",
     "minContractTerm": "Minimum contract term",
@@ -322,6 +326,7 @@
     "emptyText": "No collaborator has been assigned to this building yet."
   },
   "invoiceDetail": {
+    "peopleTimesPrice": "{{people}} people × {{price}}",
     "title": "Invoice Detail",
     "notFound": "Invoice not found or the link has expired",
     "missingToken": "Invalid link — missing verification token",

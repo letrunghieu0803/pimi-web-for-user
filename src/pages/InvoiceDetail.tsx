@@ -165,7 +165,17 @@ export const InvoiceDetail: React.FC = () => {
           </div>
           {invoice.lineItems.map((item) => (
             <div key={item.id} className="flex items-center justify-between px-4 py-2.5 text-xs">
-              <span className="text-slate-600">{item.name}</span>
+              <span className="text-slate-600">
+                {item.name}
+                {item.type === 'SERVICE_PER_PERSON' && (
+                  <span className="text-slate-400 ml-1">
+                    ({t('invoiceDetail.peopleTimesPrice', {
+                      people: Number(item.quantity || 0),
+                      price: formatMoney(item.unitPrice || 0),
+                    })})
+                  </span>
+                )}
+              </span>
               <span className="font-bold text-slate-800">{formatMoney(item.amount)}</span>
             </div>
           ))}

@@ -2,7 +2,7 @@ import { axiosClient } from './axiosClient';
 
 export interface InvoiceLineItem {
   id: string;
-  type: 'SERVICE_FIXED' | 'SERVICE_USAGE' | 'SURCHARGE';
+  type: 'SERVICE_FIXED' | 'SERVICE_USAGE' | 'SERVICE_PER_PERSON' | 'SURCHARGE';
   name: string;
   unitPrice?: string | number | null;
   previousReading?: string | number | null;

@@ -267,6 +267,10 @@
     "toastResendSuccess": "Mã OTP xác thực mới đã được gửi tới email của bạn!"
   },
   "roomDetail": {
+    "priceIncludesServices": "Giá đã bao gồm phí dịch vụ",
+    "priceExcludesServices": "Giá chưa bao gồm phí dịch vụ",
+    "extraCostsLabel": "Chi phí thêm",
+    "perPersonSuffix": "/người",
     "shortTermPrice": "Giá ngắn hạn",
     "longTermPrice": "Giá dài hạn",
     "minContractTerm": "Thời hạn HĐ tối thiểu",
@@ -322,6 +326,7 @@
     "emptyText": "Toà nhà này chưa có cộng tác viên phụ trách."
   },
   "invoiceDetail": {
+    "peopleTimesPrice": "{{people}} người × {{price}}",
     "title": "Chi tiết hoá đơn",
     "notFound": "Không tìm thấy hoá đơn hoặc liên kết đã hết hiệu lực",
     "missingToken": "Liên kết không hợp lệ — thiếu mã xác thực",

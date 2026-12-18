@@ -4,6 +4,16 @@ Nhật ký các đợt phát triển tính năng (mới nhất ở trên cùng).
 
 ---
 
+## 2026-12-19 — Hiện giá đã/chưa gồm dịch vụ, phụ phí và phí theo đầu người
+
+**Vì sao:** phiếu ghi chú của khách, điểm 6, 7.
+
+**Thay đổi:** trang chi tiết phòng thêm khung ghi chú giá/phụ phí (ghi chú của phòng, không có thì lấy của toà) và hậu tố "/người" cho dịch vụ tính theo đầu người; trang hoá đơn hiện dòng phí theo đầu người.
+
+**Đã kiểm tra:** tsc + oxlint sạch; thử trên trình duyệt với backend local.
+
+**Cần làm:** deploy sau backend. Thẻ giá còn dòng cố định "Đã bao gồm phí quản lý toà nhà", cần xác nhận với khách có giữ không.
+
 ## 2026-12-08 — Trang thanh toán: chọn chuyển khoản hoặc thẻ trước
 
 **Vì sao:** Trang luôn hiện QR chuyển khoản trước, nút trả thẻ nằm phụ bên dưới.
