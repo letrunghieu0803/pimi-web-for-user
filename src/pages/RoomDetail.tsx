@@ -670,7 +670,6 @@ export const RoomDetail: React.FC = () => {
                   {formatPrice(viewDisplay.secondary.amount)} <span className="text-xs font-normal text-slate-300">/ {t(viewDisplay.secondary.unitKey)}</span>
                 </p>
               )}
-              <p className="text-[11px] text-slate-400">{t('roomDetail.priceIncludesFee')}</p>
             </div>
 
             {/* Direct Primary Actions */}
