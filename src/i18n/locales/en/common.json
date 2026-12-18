@@ -268,9 +268,12 @@
   },
   "roomDetail": {
     "priceIncludesServices": "Price includes service fees",
+    "shortFeesLabel": "Possible surcharges",
+    "shortFeeUnit": {"PER_STAY": "/stay", "PER_NIGHT": "/night", "PER_PERSON": "/person", "PER_HOUR": "/hour"},
     "priceExcludesServices": "Price does not include service fees",
     "extraCostsLabel": "Extra costs",
     "perPersonSuffix": "/person",
+    "perRoomSuffix": "/room",
     "shortTermPrice": "Short-term price",
     "longTermPrice": "Long-term price",
     "minContractTerm": "Minimum contract term",
@@ -400,6 +403,7 @@
     "voucherLine": "List price {{list}} − voucher {{code}} (-{{discount}})"
   },
   "booking": {
+    "extraFeesNotIncluded": "Surcharges (not included in the total)",
     "calendarTitle": "Select stay dates",
     "calendarNavHint": "Click one day to rent 1 day; click a second day to rent several consecutive days",
     "calendarLegendSelected": "Selected",

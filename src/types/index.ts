@@ -71,8 +71,15 @@ export interface Room {
   /** Giá thuê đã gồm phí dịch vụ hay chưa (null = chủ nhà chưa khai) và ghi chú chi phí thêm. */
   shortTermPriceIncludesServices?: boolean | null;
   shortTermExtraCostsNote?: string;
+  shortTermExtraFees?: ShortTermFee[];
   longTermPriceIncludesServices?: boolean | null;
   longTermExtraCostsNote?: string;
+}
+
+export interface ShortTermFee {
+  name: string;
+  price: string;
+  unit: 'PER_STAY' | 'PER_NIGHT' | 'PER_PERSON' | 'PER_HOUR';
 }
 
 export interface RoomService {
@@ -81,6 +88,7 @@ export interface RoomService {
   price?: number;
   note?: string;
   pricingType?: 'FIXED' | 'USAGE_BASED' | 'PER_PERSON';
+  unit?: string;
 }
 
 export interface FilterState {

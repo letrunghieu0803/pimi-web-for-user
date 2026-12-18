@@ -13,6 +13,7 @@ import { ReportRoomButton } from '@/components/room/ReportRoomButton';
 import { RoomCard } from '@/components/common/RoomCard';
 import { ContactCollaboratorModal } from '@/components/common/ContactCollaboratorModal';
 import { ShortTermBookingModal } from '@/components/booking/ShortTermBookingModal';
+import { ShortTermFeeList } from '@/components/booking/ShortTermFeeList';
 import { ViewingSlotPicker, ViewingSlotSelection } from '@/components/appointment/ViewingSlotPicker';
 import { ViewingBookingForm, ViewingBookingFormValues } from '@/components/appointment/ViewingBookingForm';
 import { ViewingConfirmationPanel } from '@/components/appointment/ViewingConfirmationPanel';
@@ -509,13 +510,20 @@ export const RoomDetail: React.FC = () => {
             const included =
               viewTerm === 'SHORT_TERM' ? room.shortTermPriceIncludesServices : room.longTermPriceIncludesServices;
             const note = viewTerm === 'SHORT_TERM' ? room.shortTermExtraCostsNote : room.longTermExtraCostsNote;
-            if (typeof included !== 'boolean' && !note) return null;
+            const fees = viewTerm === 'SHORT_TERM' ? room.shortTermExtraFees || [] : [];
+            if (typeof included !== 'boolean' && !note && fees.length === 0) return null;
             return (
               <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200/70 space-y-1">
                 {typeof included === 'boolean' && (
                   <p className="text-sm font-bold text-slate-800">
                     {included ? t('roomDetail.priceIncludesServices') : t('roomDetail.priceExcludesServices')}
                   </p>
+                )}
+                {fees.length > 0 && (
+                  <>
+                    <p className="text-xs font-semibold text-slate-600">{t('roomDetail.shortFeesLabel')}</p>
+                    <ShortTermFeeList fees={fees} />
+                  </>
                 )}
                 {note && (
                   <p className="text-xs text-slate-600 whitespace-pre-line">
@@ -619,7 +627,15 @@ export const RoomDetail: React.FC = () => {
                     <div>
                       <p className="text-sm font-bold text-slate-800">{svc.name}</p>
                       <p className="text-xs text-emerald-600 font-semibold">
-                        {svc.price !== undefined ? `${formatMoney(svc.price)} ${t('roomDetail.currency')}${svc.pricingType === 'PER_PERSON' ? t('roomDetail.perPersonSuffix') : ''}` : t('roomDetail.contactOwner')}
+                        {svc.price !== undefined ? `${formatMoney(svc.price)} ${t('roomDetail.currency')}${
+                          svc.pricingType === 'PER_PERSON'
+                            ? t('roomDetail.perPersonSuffix')
+                            : svc.pricingType === 'USAGE_BASED'
+                              ? svc.unit
+                                ? `/${svc.unit}`
+                                : ''
+                              : t('roomDetail.perRoomSuffix')
+                        }` : t('roomDetail.contactOwner')}
                       </p>
                       {svc.note && <p className="text-[11px] text-slate-400 mt-0.5">{svc.note}</p>}
                     </div>

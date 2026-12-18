@@ -268,9 +268,12 @@
   },
   "roomDetail": {
     "priceIncludesServices": "Giá đã bao gồm phí dịch vụ",
+    "shortFeesLabel": "Phụ phí có thể phát sinh",
+    "shortFeeUnit": {"PER_STAY": "/lượt", "PER_NIGHT": "/đêm", "PER_PERSON": "/người", "PER_HOUR": "/giờ"},
     "priceExcludesServices": "Giá chưa bao gồm phí dịch vụ",
     "extraCostsLabel": "Chi phí thêm",
     "perPersonSuffix": "/người",
+    "perRoomSuffix": "/phòng",
     "shortTermPrice": "Giá ngắn hạn",
     "longTermPrice": "Giá dài hạn",
     "minContractTerm": "Thời hạn HĐ tối thiểu",
@@ -400,6 +403,7 @@
     "voucherLine": "Giá gốc {{list}} − voucher {{code}} (-{{discount}})"
   },
   "booking": {
+    "extraFeesNotIncluded": "Phụ phí (chưa tính trong tổng tiền)",
     "calendarTitle": "Chọn ngày thuê",
     "calendarNavHint": "Bấm 1 ngày để thuê 1 ngày; bấm thêm ngày thứ hai để thuê nhiều ngày liên tiếp",
     "calendarLegendSelected": "Đã chọn",

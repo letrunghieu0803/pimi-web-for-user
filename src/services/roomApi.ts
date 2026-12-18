@@ -26,6 +26,7 @@ export const mapBackendRoomToRoom = (item: any): Room => {
     price: s.price !== undefined && s.price !== null ? Number(s.price) : undefined,
     note: s.note || undefined,
     pricingType: s.pricingType || undefined,
+    unit: s.unit || undefined,
   }));
 
   const priceNum = Number(item.price || house.defaultPrice || 0);
@@ -87,6 +88,7 @@ export const mapBackendRoomToRoom = (item: any): Room => {
     shortTermPriceIncludesServices: house.shortTermPriceIncludesServices === true ? true : null,
     // Phòng không ghi phụ phí riêng thì dùng ghi chú chung của toà nhà.
     shortTermExtraCostsNote: item.shortTermExtraCostsNote || house.shortTermExtraCostsNote || undefined,
+    shortTermExtraFees: Array.isArray(item.shortTermExtraFees) ? item.shortTermExtraFees : [],
     longTermPriceIncludesServices: item.longTermPriceIncludesServices ?? null,
     longTermExtraCostsNote: item.longTermExtraCostsNote || undefined,
   };

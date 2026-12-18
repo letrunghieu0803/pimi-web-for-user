@@ -6,6 +6,7 @@ import { bookingApi } from '@/services/bookingApi';
 import { getApiErrorMessage } from '@/utils/apiError';
 import { BookingSelection } from '@/utils/shortTermBooking';
 import { ShortTermBookingPanel } from './ShortTermBookingPanel';
+import { ShortTermFeeList } from './ShortTermFeeList';
 
 interface Props {
   room: Room;
@@ -92,6 +93,12 @@ export const ShortTermBookingModal: React.FC<Props> = ({ room, onClose, onBooked
               setError('');
             }}
           />
+          {!!room.shortTermExtraFees?.length && (
+            <div className="mt-3 p-3 rounded-2xl bg-amber-50/60 border border-amber-200/70 space-y-1">
+              <p className="text-xs font-bold text-slate-800">{t('booking.extraFeesNotIncluded')}</p>
+              <ShortTermFeeList fees={room.shortTermExtraFees} />
+            </div>
+          )}
         </div>
 
         {error && <p className="px-5 pb-3 text-xs font-semibold text-rose-500">{error}</p>}

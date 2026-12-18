@@ -4,6 +4,19 @@ Nhật ký các đợt phát triển tính năng (mới nhất ở trên cùng).
 
 ---
 
+## 2026-12-19 — Phụ phí ngắn hạn từng khoản, bỏ dòng phí quản lý cố định
+
+**Vì sao:** khách hàng yêu cầu phụ phí thuê ngắn hạn ghi từng khoản như dài hạn, và bỏ dòng "Đã bao gồm tiền phí quản lý tòa nhà".
+
+**Thay đổi:**
+- Trang phòng và khung đặt phòng ngắn hạn liệt kê từng khoản phụ phí (tên, giá, /lượt · /đêm · /người · /giờ); khung đặt phòng ghi rõ chưa tính trong tổng tiền.
+- Phí dịch vụ dài hạn hiện đơn vị: /người, /{đơn vị đo}, /phòng.
+- Bỏ dòng cố định "phí quản lý tòa nhà" ở khung giá.
+
+**Đã kiểm tra:** tsc sạch; chạy thử trên localhost: trang phòng và khung đặt phòng hiện đúng khoản.
+
+**Lưu ý:** cần backend có `shortTermExtraFees` thì phụ phí mới hiện.
+
 ## 2026-12-19 — Hiện giá đã/chưa gồm dịch vụ, phụ phí và phí theo đầu người
 
 **Vì sao:** phiếu ghi chú của khách, điểm 6, 7.
