@@ -150,6 +150,7 @@
   },
   "roomCard": {
     "recommendedBadge": "⭐ Recommended",
+    "comingSoon": "Opening soon · {{date}}",
     "unitHour": "hour",
     "unitDay": "day",
     "unitYear": "year",
@@ -294,6 +295,8 @@
     "toastRequestSuccess": "Viewing request sent successfully! The owner will receive your contact info and propose time slots.",
     "availableCount": "{{count}} rooms available",
     "roomAvailable": "Room available",
+    "comingSoon": "Opening soon · available from {{date}}",
+    "comingSoonNote": "The room is currently occupied and expected to be free from this date. You can book a viewing in advance.",
     "groupDescription": "This listing represents {{count}} identical rooms (same area, price, room type) in {{houseName}}.",
     "several": "several",
     "rentPrice": "Rent Price",

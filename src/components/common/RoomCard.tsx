@@ -9,6 +9,7 @@ import { useToast } from '@/context/ToastContext';
 import { formatVnd } from '@/utils/money';
 import { formatPriceUnit, getRoomPriceDisplay } from '@/utils/roomPrice';
 import { getPostedAgo } from '@/utils/postedAt';
+import { formatDateKey } from '@/utils/comingSoon';
 
 interface RoomCardProps {
   room: Room;
@@ -90,6 +91,12 @@ const RoomCardComponent: React.FC<RoomCardProps> = ({ room, priceTerm, stay }) =
         {/* Thẻ hẹp không đủ chỗ cho cả 2 nhóm nhãn trên 1 hàng thì nhóm bên phải xuống hàng (căn phải), không đè nhau. */}
         <div className="absolute top-3 left-3 right-3 flex flex-wrap items-start justify-between gap-1.5 pointer-events-none">
           <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+            {room.expectedAvailableDate && (
+              <span className="badge-tag bg-sky-600 text-white font-bold backdrop-blur-md shadow-md">
+                <Clock className="w-3.5 h-3.5" />
+                <span>{t('roomCard.comingSoon', { date: formatDateKey(room.expectedAvailableDate) })}</span>
+              </span>
+            )}
             {room.isRecommended && (
               <span className="badge-tag bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black backdrop-blur-md shadow-md">
                 <Sparkles className="w-3.5 h-3.5 fill-slate-950" />

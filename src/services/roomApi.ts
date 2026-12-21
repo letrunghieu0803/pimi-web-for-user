@@ -65,6 +65,9 @@ export const mapBackendRoomToRoom = (item: any): Room => {
     services,
     roomGroupId: item.roomGroupId || null,
     availableCount: item.availableCount,
+    // Chỉ phòng chưa trống mới là "sắp trống" (phòng trống thì ngày này đã bị backend xoá).
+    expectedAvailableDate:
+      item.status !== 'OPEN' && item.expectedAvailableDate ? String(item.expectedAvailableDate).slice(0, 10) : undefined,
     distanceInKm: item.distanceInKm !== undefined && item.distanceInKm !== null ? Number(item.distanceInKm) : undefined,
     isRecommended: item.isRecommended !== undefined ? !!item.isRecommended : false,
     acceptForeignTenants: !!house.acceptForeignTenants,

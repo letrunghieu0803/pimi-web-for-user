@@ -47,6 +47,8 @@ export interface Room {
   services?: RoomService[];
   roomGroupId?: string | null;
   availableCount?: number;
+  /** "Sắp trống" (thuê dài hạn): phòng đang có khách nhưng đã mở đăng sớm — ngày dự kiến ở được (yyyy-MM-dd). */
+  expectedAvailableDate?: string;
   distanceInKm?: number;
   isRecommended?: boolean;
   acceptForeignTenants?: boolean;

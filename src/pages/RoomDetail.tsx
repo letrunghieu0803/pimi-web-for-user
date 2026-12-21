@@ -18,6 +18,7 @@ import { ViewingSlotPicker, ViewingSlotSelection } from '@/components/appointmen
 import { ViewingBookingForm, ViewingBookingFormValues } from '@/components/appointment/ViewingBookingForm';
 import { ViewingConfirmationPanel } from '@/components/appointment/ViewingConfirmationPanel';
 import { MapPin, Maximize2, Users, ShieldCheck, CalendarCheck, CheckCircle2, Building2, ChevronLeft, Share2, Heart, ArrowRight, Clock, AlertCircle, Receipt, Wallet, Users2, Globe2 } from 'lucide-react';
+import { formatDateKey } from '@/utils/comingSoon';
 import { VietMapViewer } from '@/components/common/VietMapViewer';
 import { useToast } from '@/context/ToastContext';
 import { RoomDetailSkeleton } from '@/components/ui/Skeleton';
@@ -357,7 +358,7 @@ export const RoomDetail: React.FC = () => {
             '@type': 'Offer',
             priceCurrency: 'VND',
             price: effectivePrice || undefined,
-            availability: room.status === 'EMPTY' ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+            availability: ['EMPTY', 'OPEN'].includes(room.status as string) ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
             url: absoluteUrl(detailPath),
           },
         }}
@@ -442,14 +443,21 @@ export const RoomDetail: React.FC = () => {
                 decoding="async"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute top-4 left-4 bg-emerald-500/90 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-md flex items-center gap-1 shadow-md">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span>
-                  {isGroupView && room.availableCount !== undefined
-                    ? t('roomDetail.availableCount', { count: room.availableCount })
-                    : t('roomDetail.roomAvailable')}
-                </span>
-              </div>
+              {room.expectedAvailableDate ? (
+                <div className="absolute top-4 left-4 bg-sky-600/90 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-md flex items-center gap-1 shadow-md">
+                  <Clock className="w-3.5 h-3.5" />
+                  <span>{t('roomDetail.comingSoon', { date: formatDateKey(room.expectedAvailableDate) })}</span>
+                </div>
+              ) : (
+                <div className="absolute top-4 left-4 bg-emerald-500/90 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-md flex items-center gap-1 shadow-md">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>
+                    {isGroupView && room.availableCount !== undefined
+                      ? t('roomDetail.availableCount', { count: room.availableCount })
+                      : t('roomDetail.roomAvailable')}
+                  </span>
+                </div>
+              )}
             </div>
 
             {/* Thumbnail Selector */}
@@ -691,6 +699,11 @@ export const RoomDetail: React.FC = () => {
             {/* Direct Primary Actions */}
             <div className="space-y-3">
               {primaryActionButton}
+              {room.expectedAvailableDate && !canBookShortTerm && (
+                <p className="text-[11px] leading-relaxed text-sky-700 bg-sky-50 border border-sky-100 rounded-xl px-3 py-2">
+                  {t('roomDetail.comingSoonNote')}
+                </p>
+              )}
 
               {hasCollaborators && (
                 <button

@@ -4,6 +4,16 @@ Nhật ký các đợt phát triển tính năng (mới nhất ở trên cùng).
 
 ---
 
+## 2026-12-21 — Huy hiệu "Sắp trống" trên thẻ phòng và trang chi tiết
+
+**Vì sao:** phiếu ghi chú của khách, điểm 5.
+
+**Thay đổi:** phòng sắp trống (dài hạn) hiện huy hiệu "Sắp trống · từ {ngày}" ở thẻ phòng và ảnh trang chi tiết, kèm ghi chú dưới nút chính; người thuê chỉ đặt lịch xem phòng. Dữ liệu cấu trúc (JSON-LD) coi phòng sắp trống là còn hàng như phòng trống.
+
+**Đã kiểm tra:** tsc sạch; chạy thử trên localhost với backend local: danh sách và trang chi tiết hiện huy hiệu, nút "Request A Viewing".
+
+**Lưu ý:** cần backend mới thì trường `expectedAvailableDate` mới có.
+
 ## 2026-12-19 — Phụ phí ngắn hạn từng khoản, bỏ dòng phí quản lý cố định
 
 **Vì sao:** khách hàng yêu cầu phụ phí thuê ngắn hạn ghi từng khoản như dài hạn, và bỏ dòng "Đã bao gồm tiền phí quản lý tòa nhà".

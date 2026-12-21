@@ -150,6 +150,7 @@
   },
   "roomCard": {
     "recommendedBadge": "⭐ Đề Cử",
+    "comingSoon": "Sắp trống · từ {{date}}",
     "unitHour": "giờ",
     "unitDay": "ngày",
     "unitYear": "năm",
@@ -294,6 +295,8 @@
     "toastRequestSuccess": "Đã gửi yêu cầu xem phòng thành công! Chủ nhà sẽ nhận được thông tin cá nhân và đề xuất các khung giờ cho bạn.",
     "availableCount": "{{count}} phòng đang trống",
     "roomAvailable": "Phòng trống khả dụng",
+    "comingSoon": "Sắp trống · dự kiến ở được từ {{date}}",
+    "comingSoonNote": "Phòng đang có khách, dự kiến trống từ ngày này. Bạn có thể đặt lịch xem phòng trước.",
     "groupDescription": "Tin đăng đại diện cho {{count}} phòng giống hệt nhau (cùng diện tích, giá, loại phòng) trong {{houseName}}.",
     "several": "nhiều",
     "rentPrice": "Giá Thuê",
