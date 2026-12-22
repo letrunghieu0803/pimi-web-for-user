@@ -93,10 +93,13 @@ export const ShortTermBookingModal: React.FC<Props> = ({ room, onClose, onBooked
               setError('');
             }}
           />
-          {!!room.shortTermExtraFees?.length && (
+          {(!!room.shortTermExtraFees?.length || !!room.shortTermExtraCostsNote) && (
             <div className="mt-3 p-3 rounded-2xl bg-amber-50/60 border border-amber-200/70 space-y-1">
               <p className="text-xs font-bold text-slate-800">{t('booking.extraFeesNotIncluded')}</p>
-              <ShortTermFeeList fees={room.shortTermExtraFees} />
+              {!!room.shortTermExtraFees?.length && <ShortTermFeeList fees={room.shortTermExtraFees} />}
+              {room.shortTermExtraCostsNote && (
+                <p className="text-xs text-slate-600 whitespace-pre-line">{room.shortTermExtraCostsNote}</p>
+              )}
             </div>
           )}
         </div>

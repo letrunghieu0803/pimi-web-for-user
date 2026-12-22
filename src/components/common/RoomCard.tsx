@@ -91,7 +91,7 @@ const RoomCardComponent: React.FC<RoomCardProps> = ({ room, priceTerm, stay }) =
         {/* Thẻ hẹp không đủ chỗ cho cả 2 nhóm nhãn trên 1 hàng thì nhóm bên phải xuống hàng (căn phải), không đè nhau. */}
         <div className="absolute top-3 left-3 right-3 flex flex-wrap items-start justify-between gap-1.5 pointer-events-none">
           <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-            {room.expectedAvailableDate && (
+            {room.expectedAvailableDate && priceTerm !== 'SHORT_TERM' && (
               <span className="badge-tag bg-sky-600 text-white font-bold backdrop-blur-md shadow-md">
                 <Clock className="w-3.5 h-3.5" />
                 <span>{t('roomCard.comingSoon', { date: formatDateKey(room.expectedAvailableDate) })}</span>

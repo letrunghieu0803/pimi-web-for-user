@@ -270,11 +270,16 @@
   "roomDetail": {
     "priceIncludesServices": "Giá đã bao gồm phí dịch vụ",
     "shortFeesLabel": "Phụ phí có thể phát sinh",
-    "shortFeeUnit": {"PER_STAY": "/lượt", "PER_NIGHT": "/đêm", "PER_PERSON": "/người", "PER_HOUR": "/giờ"},
+    "shortFeeUnit": {
+      "PER_STAY": "/lượt",
+      "PER_NIGHT": "/đêm",
+      "PER_PERSON": "/người",
+      "PER_HOUR": "/giờ"
+    },
     "priceExcludesServices": "Giá chưa bao gồm phí dịch vụ",
     "extraCostsLabel": "Chi phí thêm",
-    "perPersonSuffix": "/người",
-    "perRoomSuffix": "/phòng",
+    "perPersonSuffix": "/người/tháng",
+    "perRoomSuffix": "/phòng/tháng",
     "shortTermPrice": "Giá ngắn hạn",
     "longTermPrice": "Giá dài hạn",
     "minContractTerm": "Thời hạn HĐ tối thiểu",
@@ -322,7 +327,9 @@
     "exploreMore": "Khám phá thêm",
     "bookAndPayButton": "Đặt Phòng & Thanh Toán",
     "creatingBooking": "Đang tạo đơn...",
-    "contactCollaboratorButton": "Liên hệ cộng tác viên"
+    "contactCollaboratorButton": "Liên hệ cộng tác viên",
+    "notVacant": "Hiện chưa trống",
+    "perUnitSuffix": "/đơn vị"
   },
   "contactCollaboratorModal": {
     "title": "Liên hệ cộng tác viên",

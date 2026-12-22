@@ -21,6 +21,8 @@ const toSnapshot = (room: Room): Room => ({
   images: room.images.slice(0, 1),
   description: '',
   services: undefined,
+  // "Sắp trống" đổi theo thời gian (chủ nhà tắt, quá ngày...) nên không lưu lại.
+  expectedAvailableDate: undefined,
 });
 
 const readAll = (): RecentlyViewedEntry[] => {
@@ -28,7 +30,9 @@ const readAll = (): RecentlyViewedEntry[] => {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    return Array.isArray(parsed)
+      ? parsed.map((entry: RecentlyViewedEntry) => ({ ...entry, room: { ...entry.room, expectedAvailableDate: undefined } }))
+      : [];
   } catch (e) {
     return [];
   }

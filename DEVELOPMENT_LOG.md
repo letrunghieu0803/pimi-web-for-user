@@ -4,6 +4,19 @@ Nhật ký các đợt phát triển tính năng (mới nhất ở trên cùng).
 
 ---
 
+## 2026-12-22 — Người thuê: sửa hiển thị phòng sắp trống, phụ phí; chặn chèn mã ở popup bản đồ
+
+**Thay đổi:**
+- Phòng "sắp trống" luôn xem theo giá thuê tháng, không đặt ngắn hạn; phòng chưa trống mở từ link/yêu thích có nhãn "chưa trống".
+- Popup bản đồ hiện giá và đơn vị theo loại hình đang tìm, kèm dòng "sắp trống".
+- Xem theo ngày không hiện giá dịch vụ hàng tháng; hộp đặt ngắn hạn hiện ghi chú phụ phí.
+- Chi tiết nhóm phòng gửi loại hình đang xem; "đã xem gần đây" không lưu ngày "sắp trống".
+- **Bảo mật:** tên phòng trong popup bản đồ được escape (trước đây chủ nhà đặt tên chứa HTML thì chạy được trên trang người thuê).
+
+**Đã kiểm tra:** tsc sạch, `vite build` thành công; chạy thử danh sách và chi tiết phòng trên backend cục bộ (chưa thử popup bản đồ).
+
+**Lưu ý:** deploy backend trước.
+
 ## 2026-12-21 — Huy hiệu "Sắp trống" trên thẻ phòng và trang chi tiết
 
 **Vì sao:** phiếu ghi chú của khách, điểm 5.

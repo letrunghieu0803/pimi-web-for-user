@@ -20,6 +20,8 @@ import { JsonLd } from '@/components/common/JsonLd';
 import { absoluteUrl } from '@/config/seo';
 import { useToast } from '@/context/ToastContext';
 import { formatVnd } from '@/utils/money';
+import { formatPriceUnit, getRoomPriceDisplay, type RoomPriceTerm } from '@/utils/roomPrice';
+import { formatDateKey } from '@/utils/comingSoon';
 import { isKnownRoomType } from '@/utils/roomType';
 
 const PAGE_SIZE = 10;
@@ -111,11 +113,12 @@ const escapeHtml = (value: string) =>
 
 interface RoomsMapViewProps {
   rooms: Room[];
+  priceTerm: RoomPriceTerm;
   userLat?: number | null;
   userLng?: number | null;
 }
 
-const RoomsMapView: React.FC<RoomsMapViewProps> = ({ rooms, userLat, userLng }) => {
+const RoomsMapView: React.FC<RoomsMapViewProps> = ({ rooms, priceTerm, userLat, userLng }) => {
   const { t } = useTranslation();
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
@@ -175,7 +178,13 @@ const RoomsMapView: React.FC<RoomsMapViewProps> = ({ rooms, userLat, userLng }) 
     rooms.forEach((room) => {
       if (!room.latitude || !room.longitude) return;
 
-      const priceLabel = formatVnd(room.price);
+      // Giá và đơn vị theo đúng loại hình đang tìm, như thẻ phòng.
+      const display = getRoomPriceDisplay(room, priceTerm);
+      const priceLabel = display.amount !== undefined ? formatVnd(display.amount) : '-';
+      const comingSoon =
+        priceTerm === 'LONG_TERM' && room.expectedAvailableDate
+          ? t('roomCard.comingSoon', { date: formatDateKey(room.expectedAvailableDate) })
+          : '';
 
       const roomIcon = L.divIcon({
         className: 'custom-room-marker',
@@ -194,9 +203,7 @@ const RoomsMapView: React.FC<RoomsMapViewProps> = ({ rooms, userLat, userLng }) 
         iconAnchor: [37, 13],
       });
 
-      const detailUrl = room.roomGroupId
-        ? `/room-groups/${room.roomGroupId}`
-        : `/rooms/${room.id}`;
+      const detailUrl = `${room.roomGroupId ? `/room-groups/${room.roomGroupId}` : `/rooms/${room.id}`}?term=${priceTerm}`;
 
       L.marker([room.latitude, room.longitude], { icon: roomIcon })
         .addTo(map)
@@ -204,13 +211,14 @@ const RoomsMapView: React.FC<RoomsMapViewProps> = ({ rooms, userLat, userLng }) 
           <div style="font-family: inherit; width: 180px; padding: 2px;">
             <img src="${room.images[0]}" style="width: 100%; height: 95px; object-fit: cover; border-radius: 8px; margin-bottom: 6px;" />
             <strong style="display: block; font-size: 12px; line-height: 1.3; margin-bottom: 4px; color: #0F172A;">${escapeHtml(room.name)}</strong>
-            <div style="color: #059669; font-weight: 800; font-size: 13px;">${priceLabel}${t('roomCard.perMonth')}</div>
+            <div style="color: #059669; font-weight: 800; font-size: 13px;">${priceLabel} ${formatPriceUnit(display, t)}</div>
+            ${comingSoon ? `<div style="color: #0284C7; font-size: 11px; font-weight: bold; margin-top: 2px;">🕒 ${comingSoon}</div>` : ''}
             ${room.distanceInKm !== undefined ? `<div style="color: #D97706; font-size: 11px; font-weight: bold; margin-top: 2px;">📍 ${t('roomList.mapDistanceFromYou', { km: room.distanceInKm })}</div>` : ''}
             <a href="${detailUrl}" style="display: block; margin-top: 8px; padding: 6px; background: #4F46E5; color: white; text-align: center; border-radius: 8px; text-decoration: none; font-size: 11px; font-weight: bold;">${t('roomList.mapViewDetail')}</a>
           </div>
         `);
     });
-  }, [rooms, userLat, userLng, t]);
+  }, [rooms, priceTerm, userLat, userLng, t]);
 
   useEffect(() => {
     return () => {
@@ -490,6 +498,7 @@ export const RoomList: React.FC = () => {
       ) : viewMode === 'map' ? (
         <RoomsMapView
           rooms={rooms}
+          priceTerm={filters.rentalTermType}
           userLat={filters.userLat}
           userLng={filters.userLng}
         />

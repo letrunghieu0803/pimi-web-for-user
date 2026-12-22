@@ -65,9 +65,9 @@ export const mapBackendRoomToRoom = (item: any): Room => {
     services,
     roomGroupId: item.roomGroupId || null,
     availableCount: item.availableCount,
-    // Chỉ phòng chưa trống mới là "sắp trống" (phòng trống thì ngày này đã bị backend xoá).
+    // Backend chỉ trả ngày này khi đang trong cửa sổ hiện "sắp trống" của phòng đang có khách.
     expectedAvailableDate:
-      item.status !== 'OPEN' && item.expectedAvailableDate ? String(item.expectedAvailableDate).slice(0, 10) : undefined,
+      item.status === 'OCCUPIED' && item.expectedAvailableDate ? String(item.expectedAvailableDate).slice(0, 10) : undefined,
     distanceInKm: item.distanceInKm !== undefined && item.distanceInKm !== null ? Number(item.distanceInKm) : undefined,
     isRecommended: item.isRecommended !== undefined ? !!item.isRecommended : false,
     acceptForeignTenants: !!house.acceptForeignTenants,
@@ -243,13 +243,15 @@ const fetchRoomDetail = (id: string): Promise<Room | null> => {
   return promise;
 };
 
-const fetchRoomGroupDetail = (groupId: string): Promise<Room | null> => {
-  if (inFlightGroupDetailPromises.has(groupId)) {
-    return inFlightGroupDetailPromises.get(groupId)!;
+const fetchRoomGroupDetail = (groupId: string, rentalTermType?: 'SHORT_TERM' | 'LONG_TERM'): Promise<Room | null> => {
+  // Phòng đại diện của nhóm khác nhau giữa xem theo ngày và theo tháng.
+  const cacheKey = `${groupId}:${rentalTermType ?? ''}`;
+  if (inFlightGroupDetailPromises.has(cacheKey)) {
+    return inFlightGroupDetailPromises.get(cacheKey)!;
   }
 
   const promise = axiosClient
-    .get(`/v1/rent-rooms/public/group-detail/${groupId}`)
+    .get(`/v1/rent-rooms/public/group-detail/${groupId}`, { params: { rentalTermType } })
     .then((response: any) => {
       const raw = response?.data || response;
       if (raw && raw.id) {
@@ -263,11 +265,11 @@ const fetchRoomGroupDetail = (groupId: string): Promise<Room | null> => {
     })
     .finally(() => {
       setTimeout(() => {
-        inFlightGroupDetailPromises.delete(groupId);
+        inFlightGroupDetailPromises.delete(cacheKey);
       }, 500);
     });
 
-  inFlightGroupDetailPromises.set(groupId, promise);
+  inFlightGroupDetailPromises.set(cacheKey, promise);
   return promise;
 };
 
@@ -360,8 +362,8 @@ export const roomApi = {
 
   // Get an aggregated Room-group detail by group ID (shows shared info +
   // availableCount + a representative room's photos/amenities)
-  getRoomGroupById: async (groupId: string): Promise<Room | null> => {
-    return fetchRoomGroupDetail(groupId);
+  getRoomGroupById: async (groupId: string, rentalTermType?: 'SHORT_TERM' | 'LONG_TERM'): Promise<Room | null> => {
+    return fetchRoomGroupDetail(groupId, rentalTermType);
   },
 };
 

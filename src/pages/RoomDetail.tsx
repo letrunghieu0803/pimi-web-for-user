@@ -102,7 +102,9 @@ export const RoomDetail: React.FC = () => {
       // RoomDetail được React Router tái sử dụng NGUYÊN component instance khi điều hướng qua 1 phòng khác bằng
       // client-side nav (vd bấm "similar rooms") — đóng modal đặt phòng của phòng cũ (modal dựng state riêng mỗi lần mở).
       setShowBookingModal(false);
-      const fetchDetail = isGroupView ? roomApi.getRoomGroupById(targetId) : roomApi.getRoomById(targetId);
+      const fetchDetail = isGroupView
+        ? roomApi.getRoomGroupById(targetId, termParam ?? undefined)
+        : roomApi.getRoomById(targetId);
       fetchDetail
         .then((data) => {
           setRoom(data);
@@ -242,7 +244,11 @@ export const RoomDetail: React.FC = () => {
   // Cả 2 loại đều có thể "Liên hệ cộng tác viên" (ẩn nếu chưa có ai được gán cho toà nhà).
   // Chỉ vào luồng đặt + thanh toán ngay khi đang xem phòng theo loại ngắn hạn — phòng "cả hai" có đủ 2 giá mà đang tìm dài hạn
   // thì hiện giá thuê tháng + đặt lịch xem phòng.
-  const viewTerm = resolveRoomPriceTerm(room, termParam);
+  // Phòng "sắp trống" chỉ nhận đặt lịch xem (backend từ chối đặt ngắn hạn) nên luôn xem theo giá thuê tháng.
+  const viewTerm: RoomPriceTerm =
+    room.expectedAvailableDate && hasRoomPriceForTerm(room, 'LONG_TERM')
+      ? 'LONG_TERM'
+      : resolveRoomPriceTerm(room, termParam);
   const viewDisplay = getRoomPriceDisplay(room, viewTerm);
   const otherTerm: RoomPriceTerm = viewTerm === 'SHORT_TERM' ? 'LONG_TERM' : 'SHORT_TERM';
   const otherDisplay = getRoomPriceDisplay(room, otherTerm);
@@ -250,7 +256,14 @@ export const RoomDetail: React.FC = () => {
   const canBookShortTerm =
     (room.rentalTermType === 'SHORT_TERM' || room.rentalTermType === 'BOTH') &&
     hasRoomPriceForTerm(room, 'SHORT_TERM') &&
-    viewTerm === 'SHORT_TERM';
+    viewTerm === 'SHORT_TERM' &&
+    !room.expectedAvailableDate;
+  // Xem thuê tháng: phòng đang có khách mà chưa mở "sắp trống" (mở từ link/yêu thích) thì không nói là "trống".
+  const notVacant =
+    viewTerm === 'LONG_TERM' &&
+    (isGroupView && room.availableCount !== undefined
+      ? room.availableCount === 0
+      : room.status === 'OCCUPIED' || room.status === 'MAINTENANCE');
   const hasCollaborators = collaborators.length > 0;
 
   const handleBookAndPay = () => {
@@ -448,6 +461,11 @@ export const RoomDetail: React.FC = () => {
                   <Clock className="w-3.5 h-3.5" />
                   <span>{t('roomDetail.comingSoon', { date: formatDateKey(room.expectedAvailableDate) })}</span>
                 </div>
+              ) : notVacant ? (
+                <div className="absolute top-4 left-4 bg-slate-700/90 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-md flex items-center gap-1 shadow-md">
+                  <Clock className="w-3.5 h-3.5" />
+                  <span>{t('roomDetail.notVacant')}</span>
+                </div>
               ) : (
                 <div className="absolute top-4 left-4 bg-emerald-500/90 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-md flex items-center gap-1 shadow-md">
                   <ShieldCheck className="w-3.5 h-3.5" />
@@ -634,6 +652,8 @@ export const RoomDetail: React.FC = () => {
                     <Receipt className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
                     <div>
                       <p className="text-sm font-bold text-slate-800">{svc.name}</p>
+                      {/* Giá dịch vụ là phí hàng tháng: xem thuê theo ngày thì chỉ liệt kê tên. */}
+                      {viewTerm === 'LONG_TERM' && (
                       <p className="text-xs text-emerald-600 font-semibold">
                         {svc.price !== undefined ? `${formatMoney(svc.price)} ${t('roomDetail.currency')}${
                           svc.pricingType === 'PER_PERSON'
@@ -641,10 +661,11 @@ export const RoomDetail: React.FC = () => {
                             : svc.pricingType === 'USAGE_BASED'
                               ? svc.unit
                                 ? `/${svc.unit}`
-                                : ''
+                                : t('roomDetail.perUnitSuffix')
                               : t('roomDetail.perRoomSuffix')
                         }` : t('roomDetail.contactOwner')}
                       </p>
+                      )}
                       {svc.note && <p className="text-[11px] text-slate-400 mt-0.5">{svc.note}</p>}
                     </div>
                   </div>

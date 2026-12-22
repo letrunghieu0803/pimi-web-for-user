@@ -270,11 +270,16 @@
   "roomDetail": {
     "priceIncludesServices": "Price includes service fees",
     "shortFeesLabel": "Possible surcharges",
-    "shortFeeUnit": {"PER_STAY": "/stay", "PER_NIGHT": "/night", "PER_PERSON": "/person", "PER_HOUR": "/hour"},
+    "shortFeeUnit": {
+      "PER_STAY": "/stay",
+      "PER_NIGHT": "/night",
+      "PER_PERSON": "/person",
+      "PER_HOUR": "/hour"
+    },
     "priceExcludesServices": "Price does not include service fees",
     "extraCostsLabel": "Extra costs",
-    "perPersonSuffix": "/person",
-    "perRoomSuffix": "/room",
+    "perPersonSuffix": "/person/month",
+    "perRoomSuffix": "/room/month",
     "shortTermPrice": "Short-term price",
     "longTermPrice": "Long-term price",
     "minContractTerm": "Minimum contract term",
@@ -322,7 +327,9 @@
     "exploreMore": "Explore more",
     "bookAndPayButton": "Book & Pay",
     "creatingBooking": "Creating booking...",
-    "contactCollaboratorButton": "Contact collaborator"
+    "contactCollaboratorButton": "Contact collaborator",
+    "notVacant": "Currently occupied",
+    "perUnitSuffix": "/unit"
   },
   "contactCollaboratorModal": {
     "title": "Contact collaborator",
