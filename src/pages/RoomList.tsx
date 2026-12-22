@@ -105,6 +105,10 @@ const buildSearchParams = (
   return params;
 };
 
+// Tên phòng do chủ nhà nhập được ghép thẳng vào HTML của popup.
+const escapeHtml = (value: string) =>
+  value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
 interface RoomsMapViewProps {
   rooms: Room[];
   userLat?: number | null;
@@ -199,7 +203,7 @@ const RoomsMapView: React.FC<RoomsMapViewProps> = ({ rooms, userLat, userLng }) 
         .bindPopup(`
           <div style="font-family: inherit; width: 180px; padding: 2px;">
             <img src="${room.images[0]}" style="width: 100%; height: 95px; object-fit: cover; border-radius: 8px; margin-bottom: 6px;" />
-            <strong style="display: block; font-size: 12px; line-height: 1.3; margin-bottom: 4px; color: #0F172A;">${room.name}</strong>
+            <strong style="display: block; font-size: 12px; line-height: 1.3; margin-bottom: 4px; color: #0F172A;">${escapeHtml(room.name)}</strong>
             <div style="color: #059669; font-weight: 800; font-size: 13px;">${priceLabel}${t('roomCard.perMonth')}</div>
             ${room.distanceInKm !== undefined ? `<div style="color: #D97706; font-size: 11px; font-weight: bold; margin-top: 2px;">📍 ${t('roomList.mapDistanceFromYou', { km: room.distanceInKm })}</div>` : ''}
             <a href="${detailUrl}" style="display: block; margin-top: 8px; padding: 6px; background: #4F46E5; color: white; text-align: center; border-radius: 8px; text-decoration: none; font-size: 11px; font-weight: bold;">${t('roomList.mapViewDetail')}</a>
