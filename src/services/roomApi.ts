@@ -44,17 +44,19 @@ export const mapBackendRoomToRoom = (item: any): Room => {
     maxPeople: house.maxPeoplePerRoom || 2,
     status: item.status || 'EMPTY',
     roomType: item.type || 'ONE_BEDROOM',
-    address: house.address || 'Hà Nội',
-    district: house.district || 'Cầu Giấy',
-    city: house.city || 'Hà Nội',
+    // Toà nhà chưa nhập địa chỉ thì để trống — không tự điền khu vực, tránh hiện sai vị trí.
+    address: house.address || '',
+    district: house.district || '',
+    city: house.city || '',
     images: images.length > 0 ? images : [
       'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80'
     ],
     imageThumbnails: imageThumbnails.length > 0 ? imageThumbnails : (images.length > 0 ? images : [
       'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80'
     ]),
-    amenities: amenities.length > 0 ? amenities : ['Điều hòa', 'Wifi', 'Nóng lạnh', 'Giờ giấc tự do'],
-    description: `Phòng thuộc ${house.name || 'nhà trọ'}, địa chỉ ${house.address || 'Hà Nội'}. Diện tích ${areaNum}m², vị trí thoáng mát, an ninh tốt.`,
+    // Phòng chưa khai tiện ích thì để trống — không tự điền, khách sẽ tưởng phòng có thật.
+    amenities,
+    description: `Phòng thuộc ${house.name || 'nhà trọ'}${house.address ? `, địa chỉ ${house.address}` : ''}. Diện tích ${areaNum}m², vị trí thoáng mát, an ninh tốt.`,
     latitude: house.lat !== undefined && house.lat !== null ? Number(house.lat) : undefined,
     longitude: house.long !== undefined && house.long !== null ? Number(house.long) : undefined,
     hasMezzanine: !!item.hasMezzanine,

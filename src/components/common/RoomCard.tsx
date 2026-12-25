@@ -165,9 +165,11 @@ const RoomCardComponent: React.FC<RoomCardProps> = ({ room, priceTerm, stay }) =
           {/* House Name & District */}
           <div className="flex items-center justify-between gap-2 text-xs text-slate-500 font-semibold mb-1.5">
             <span className="truncate min-w-0 text-indigo-600 font-bold">{room.houseName}</span>
-            <span className="bg-slate-100 px-2.5 py-0.5 rounded-full text-slate-700 font-medium truncate max-w-[50%] shrink-0">
-              {room.district}
-            </span>
+            {room.district && (
+              <span className="bg-slate-100 px-2.5 py-0.5 rounded-full text-slate-700 font-medium truncate max-w-[50%] shrink-0">
+                {room.district}
+              </span>
+            )}
           </div>
 
           {/* Title — <Link> thật (<a href>) cho SEO, đồng thời ::after phủ kín <article> để bấm
@@ -183,10 +185,12 @@ const RoomCardComponent: React.FC<RoomCardProps> = ({ room, priceTerm, stay }) =
           </Link>
 
           {/* Address */}
-          <p className="flex items-center gap-1.5 text-xs text-slate-500 mt-2 line-clamp-1">
-            <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-            <span>{room.address}</span>
-          </p>
+          {room.address && (
+            <p className="flex items-center gap-1.5 text-xs text-slate-500 mt-2 line-clamp-1">
+              <MapPin className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+              <span>{room.address}</span>
+            </p>
+          )}
 
           {/* Nhận khách nước ngoài — chỉ hiện khi CÓ nhận; không nhận thì ẩn (không ghi "Không nhận khách nước ngoài"). */}
           {room.acceptForeignTenants && (
@@ -209,18 +213,20 @@ const RoomCardComponent: React.FC<RoomCardProps> = ({ room, priceTerm, stay }) =
           </div>
 
           {/* Amenities Badges (First 3) */}
-          <div className="flex flex-wrap gap-1.5 mt-2">
-            {room.amenities.slice(0, 3).map((amt, idx) => (
-              <span key={idx} className="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-lg">
-                {amt}
-              </span>
-            ))}
-            {room.amenities.length > 3 && (
-              <span className="text-[11px] text-slate-400 font-medium">
-                +{room.amenities.length - 3} {t('roomCard.more')}
-              </span>
-            )}
-          </div>
+          {room.amenities.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 mt-2">
+              {room.amenities.slice(0, 3).map((amt, idx) => (
+                <span key={idx} className="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-lg">
+                  {amt}
+                </span>
+              ))}
+              {room.amenities.length > 3 && (
+                <span className="text-[11px] text-slate-400 font-medium">
+                  +{room.amenities.length - 3} {t('roomCard.more')}
+                </span>
+              )}
+            </div>
+          )}
         </div>
       </div>
     </article>

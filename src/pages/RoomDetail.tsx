@@ -296,6 +296,8 @@ export const RoomDetail: React.FC = () => {
   const redirectPath = redirectQuery ? `${detailPath}?${redirectQuery}` : detailPath;
   const effectivePrice =
     room.price || room.shortTermDayPrice || (HOURLY_RENTAL_ENABLED ? room.shortTermHourPrice : 0) || room.shortTermPrice || 0;
+  const fullAddress = formatFullAddress(room.address, room.district, room.city);
+  const hasLocation = !!fullAddress || (!!room.latitude && !!room.longitude);
   const roomSeoDescription = (room.description || '').replace(/\s+/g, ' ').trim().slice(0, 160) ||
     t('seo.roomDetailFallbackDescription', { name: room.name, address: room.address });
 
@@ -353,7 +355,7 @@ export const RoomDetail: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-28 lg:pb-8 space-y-10">
       <Seo
-        title={`${room.name} - ${room.address}`}
+        title={[room.name, room.address].filter(Boolean).join(' - ')}
         description={roomSeoDescription}
         path={detailPath}
         image={room.images?.[0]}
@@ -471,7 +473,7 @@ export const RoomDetail: React.FC = () => {
           <div className="space-y-3 pb-6 border-b border-slate-200">
             <div className="flex items-center gap-2 text-xs font-bold text-indigo-600 uppercase tracking-widest">
               <Building2 className="w-4 h-4" />
-              <span>{room.houseName} • {room.district}</span>
+              <span>{[room.houseName, room.district].filter(Boolean).join(' • ')}</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900 font-heading">
               {room.name}
@@ -481,10 +483,12 @@ export const RoomDetail: React.FC = () => {
                 {t('roomDetail.groupDescription', { count: room.availableCount ?? t('roomDetail.several'), houseName: room.houseName })}
               </p>
             )}
-            <p className="flex items-center gap-1.5 text-sm text-slate-600">
-              <MapPin className="w-4 h-4 text-indigo-600 shrink-0" />
-              <span>{formatFullAddress(room.address, room.district, room.city)}</span>
-            </p>
+            {fullAddress && (
+              <p className="flex items-center gap-1.5 text-sm text-slate-600">
+                <MapPin className="w-4 h-4 text-indigo-600 shrink-0" />
+                <span>{fullAddress}</span>
+              </p>
+            )}
             {/* Chỉ hiện khi phòng CÓ nhận khách nước ngoài; không nhận thì ẩn. */}
             {room.acceptForeignTenants && (
               <p className="flex items-center gap-1.5 text-sm font-semibold text-emerald-600">
@@ -583,22 +587,24 @@ export const RoomDetail: React.FC = () => {
           </div>
 
           {/* Amenities Section */}
-          <div className="space-y-4">
-            <h3 className="text-lg font-bold text-slate-900 font-heading">
-              {t('roomDetail.amenitiesTitle')}
-            </h3>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {room.amenities.map((amt, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center gap-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200/60 text-xs font-bold text-slate-800"
-                >
-                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                  <span>{amt}</span>
-                </div>
-              ))}
+          {room.amenities.length > 0 && (
+            <div className="space-y-4">
+              <h3 className="text-lg font-bold text-slate-900 font-heading">
+                {t('roomDetail.amenitiesTitle')}
+              </h3>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {room.amenities.map((amt, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-center gap-2.5 p-3 rounded-2xl bg-slate-50 border border-slate-200/60 text-xs font-bold text-slate-800"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                    <span>{amt}</span>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Services Section */}
           {room.services && room.services.length > 0 && (
@@ -647,16 +653,18 @@ export const RoomDetail: React.FC = () => {
             </div>
           </div>
 
-          {/* VietMap Map Section */}
-          <div className="space-y-3 pt-4 border-t border-slate-200">
-            <VietMapViewer
-              lat={room.latitude}
-              lng={room.longitude}
-              roomName={room.name}
-              address={formatFullAddress(room.address, room.district, room.city)}
-              height="320px"
-            />
-          </div>
+          {/* VietMap Map Section  — không có địa chỉ lẫn toạ độ thì ẩn, tránh ghim nhầm giữa Hà Nội. */}
+          {hasLocation && (
+            <div className="space-y-3 pt-4 border-t border-slate-200">
+              <VietMapViewer
+                lat={room.latitude}
+                lng={room.longitude}
+                roomName={room.name}
+                address={fullAddress}
+                height="320px"
+              />
+            </div>
+          )}
 
         </div>
 
