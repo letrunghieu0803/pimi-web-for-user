@@ -9,6 +9,7 @@ import { useAuth } from '@/context/AuthContext';
 import { useFavorites } from '@/context/FavoritesContext';
 import { recentlyViewedApi } from '@/utils/recentlyViewed';
 import { RoomReviews } from '@/components/room/RoomReviews';
+import { RoomGallery } from '@/components/room/RoomGallery';
 import { ReportRoomButton } from '@/components/room/ReportRoomButton';
 import { RoomCard } from '@/components/common/RoomCard';
 import { ContactCollaboratorModal } from '@/components/common/ContactCollaboratorModal';
@@ -50,7 +51,6 @@ export const RoomDetail: React.FC = () => {
 
   const [room, setRoom] = useState<Room | null>(null);
   const [similarRooms, setSimilarRooms] = useState<Room[]>([]);
-  const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [loading, setLoading] = useState(true);
 
   const [activeAppointment, setActiveAppointment] = useState<Appointment | null>(null);
@@ -108,7 +108,6 @@ export const RoomDetail: React.FC = () => {
       fetchDetail
         .then((data) => {
           setRoom(data);
-          setActiveImageIndex(0);
           fetchActiveAppointment(data);
           if (data) {
             recentlyViewedApi.add(data);
@@ -443,66 +442,29 @@ export const RoomDetail: React.FC = () => {
         {/* Left Column: Gallery & Details */}
         <div className="lg:col-span-2 space-y-8">
           
-          {/* Main Photo Gallery */}
-          <div className="space-y-3">
-            <div className="relative aspect-[16/9] rounded-3xl overflow-hidden bg-slate-900 shadow-xl border border-slate-200">
-              <img
-                src={room.images[activeImageIndex] || room.images[0]}
-                alt={room.name}
-                // Ảnh chính là nội dung LCP của trang chi tiết phòng — tải ngay + ưu tiên cao,
-                // KHÔNG lazy (khác các ảnh thumbnail bên dưới).
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-                className="w-full h-full object-cover"
-              />
-              {room.expectedAvailableDate ? (
-                <div className="absolute top-4 left-4 bg-sky-600/90 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-md flex items-center gap-1 shadow-md">
-                  <Clock className="w-3.5 h-3.5" />
-                  <span>{t('roomDetail.comingSoon', { date: formatDateKey(room.expectedAvailableDate) })}</span>
-                </div>
-              ) : notVacant ? (
-                <div className="absolute top-4 left-4 bg-slate-700/90 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-md flex items-center gap-1 shadow-md">
-                  <Clock className="w-3.5 h-3.5" />
-                  <span>{t('roomDetail.notVacant')}</span>
-                </div>
-              ) : (
-                <div className="absolute top-4 left-4 bg-emerald-500/90 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-md flex items-center gap-1 shadow-md">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>
-                    {isGroupView && room.availableCount !== undefined
-                      ? t('roomDetail.availableCount', { count: room.availableCount })
-                      : t('roomDetail.roomAvailable')}
-                  </span>
-                </div>
-              )}
-            </div>
-
-            {/* Thumbnail Selector */}
-            {room.images.length > 1 && (
-              <div className="flex items-center gap-3 overflow-x-auto pb-1">
-                {room.images.map((img, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => setActiveImageIndex(idx)}
-                    className={`relative w-24 h-16 rounded-xl overflow-hidden border-2 transition-all shrink-0 ${
-                      activeImageIndex === idx
-                        ? 'border-indigo-600 scale-105 shadow-md'
-                        : 'border-transparent opacity-70 hover:opacity-100'
-                    }`}
-                  >
-                    <img
-                      src={img}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover"
-                    />
-                  </button>
-                ))}
+          {/* Main Photo Gallery — key theo phòng để chuyển sang phòng khác thì quay về ảnh đầu. */}
+          <RoomGallery key={room.id} images={room.images} alt={room.name}>
+            {room.expectedAvailableDate ? (
+              <div className="absolute top-4 left-4 bg-sky-600/90 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-md flex items-center gap-1 shadow-md">
+                <Clock className="w-3.5 h-3.5" />
+                <span>{t('roomDetail.comingSoon', { date: formatDateKey(room.expectedAvailableDate) })}</span>
+              </div>
+            ) : notVacant ? (
+              <div className="absolute top-4 left-4 bg-slate-700/90 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-md flex items-center gap-1 shadow-md">
+                <Clock className="w-3.5 h-3.5" />
+                <span>{t('roomDetail.notVacant')}</span>
+              </div>
+            ) : (
+              <div className="absolute top-4 left-4 bg-emerald-500/90 text-white text-xs font-bold px-3 py-1 rounded-full backdrop-blur-md flex items-center gap-1 shadow-md">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>
+                  {isGroupView && room.availableCount !== undefined
+                    ? t('roomDetail.availableCount', { count: room.availableCount })
+                    : t('roomDetail.roomAvailable')}
+                </span>
               </div>
             )}
-          </div>
+          </RoomGallery>
 
           {/* Title & House Info */}
           <div className="space-y-3 pb-6 border-b border-slate-200">

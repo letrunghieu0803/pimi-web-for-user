@@ -268,6 +268,9 @@
     "toastResendSuccess": "A new verification OTP has been sent to your email!"
   },
   "roomDetail": {
+    "prevImage": "Previous photo",
+    "nextImage": "Next photo",
+    "imagePosition": "Photo {{index}} of {{total}}",
     "priceIncludesServices": "Price includes service fees",
     "shortFeesLabel": "Possible surcharges",
     "shortFeeUnit": {
