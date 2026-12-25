@@ -6,6 +6,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Room } from '@/types';
 import { roomApi } from '@/services/roomApi';
 import { RoomCard } from '@/components/common/RoomCard';
+import { RoomSlider } from '@/components/home/RoomSlider';
 import { HotLocationsSlider } from '@/components/home/HotLocationsSlider';
 import { BannerSlider } from '@/components/home/BannerSlider';
 import { NewsArticlesSlider } from '@/components/home/NewsArticlesSlider';
@@ -21,6 +22,9 @@ import { SITE_URL, SITE_NAME, DEFAULT_SEO } from '@/config/seo';
 import { recentlyViewedApi } from '@/utils/recentlyViewed';
 
 type HeroTermId = 'LONG_TERM' | 'SHORT_TERM';
+
+// Slide "Phòng nổi bật mới đăng": 20 phòng = 4 lượt × 5 thẻ ở màn rộng.
+const FEATURED_ROOM_COUNT = 20;
 
 // 2 tab hình thức thuê ở hero, khớp 2 loại thuê của backend (dài hạn/ngắn hạn).
 const HERO_TERMS: { id: HeroTermId; emoji: string; labelKey: string; rentalTermType: PriceTerm }[] = [
@@ -158,10 +162,8 @@ export const Home: React.FC = () => {
   useEffect(() => {
     setLoading(true);
     roomApi
-      .getRooms()
-      .then((rooms) => {
-        setFeaturedRooms(rooms.slice(0, HOME_SECTION_ROOM_COUNT));
-      })
+      .getRoomsPaginated({ pageNumber: 1, pageSize: FEATURED_ROOM_COUNT })
+      .then((res) => setFeaturedRooms(res.rooms))
       .finally(() => setLoading(false));
   }, []);
 
@@ -394,13 +396,9 @@ export const Home: React.FC = () => {
           </div>
 
           {loading ? (
-            <CardGridSkeleton count={HOME_SECTION_ROOM_COUNT} gridClassName={ROOM_GRID_CLASS} />
+            <CardGridSkeleton count={5} gridClassName={ROOM_GRID_CLASS} />
           ) : (
-            <div className={ROOM_GRID_CLASS}>
-              {featuredRooms.map((room) => (
-                <RoomCard key={room.id} room={room} priceTerm="SHORT_TERM" />
-              ))}
-            </div>
+            <RoomSlider rooms={featuredRooms} priceTerm="SHORT_TERM" />
           )}
         </section>
       )}
