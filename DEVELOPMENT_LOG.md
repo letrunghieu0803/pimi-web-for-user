@@ -4,6 +4,15 @@ Nhật ký các đợt phát triển tính năng (mới nhất ở trên cùng).
 
 ---
 
+## 2026-12-25 — Slide phòng nổi bật và ảnh chi tiết phòng; sửa địa chỉ bị lặp
+
+**Thay đổi:**
+- Trang chủ: "Phòng Trọ Nổi Bật Mới Đăng" thành một hàng slide (5 thẻ ở màn rộng, tối đa 20 phòng), có mũi tên trái/phải; điện thoại vuốt ngang.
+- Chi tiết phòng: ảnh dạng slide có mũi tên (máy tính), vuốt (điện thoại), dấu chấm báo vị trí; giữ dải ảnh nhỏ.
+- Sửa địa chỉ bị lặp phường/quận ở trang chi tiết và bản đồ: chỉ nối thêm phần địa chỉ chưa có (`utils/address.ts`).
+
+**Đã kiểm tra:** tsc sạch, `vite build` thành công; chạy thử trên localhost đọc dữ liệu công khai của server test, ở cỡ màn hình máy tính và điện thoại. Chưa vuốt thử trên điện thoại thật.
+
 ## 2026-12-22 — Người thuê: sửa hiển thị phòng sắp trống, phụ phí; chặn chèn mã ở popup bản đồ
 
 **Thay đổi:**

@@ -10,6 +10,7 @@ import { useFavorites } from '@/context/FavoritesContext';
 import { recentlyViewedApi } from '@/utils/recentlyViewed';
 import { RoomReviews } from '@/components/room/RoomReviews';
 import { RoomGallery } from '@/components/room/RoomGallery';
+import { formatFullAddress } from '@/utils/address';
 import { ReportRoomButton } from '@/components/room/ReportRoomButton';
 import { RoomCard } from '@/components/common/RoomCard';
 import { ContactCollaboratorModal } from '@/components/common/ContactCollaboratorModal';
@@ -482,7 +483,7 @@ export const RoomDetail: React.FC = () => {
             )}
             <p className="flex items-center gap-1.5 text-sm text-slate-600">
               <MapPin className="w-4 h-4 text-indigo-600 shrink-0" />
-              <span>{room.address}, {room.district}, {room.city}</span>
+              <span>{formatFullAddress(room.address, room.district, room.city)}</span>
             </p>
             {/* Chỉ hiện khi phòng CÓ nhận khách nước ngoài; không nhận thì ẩn. */}
             {room.acceptForeignTenants && (
@@ -652,7 +653,7 @@ export const RoomDetail: React.FC = () => {
               lat={room.latitude}
               lng={room.longitude}
               roomName={room.name}
-              address={`${room.address}, ${room.district}, ${room.city}`}
+              address={formatFullAddress(room.address, room.district, room.city)}
               height="320px"
             />
           </div>
