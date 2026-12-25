@@ -4,6 +4,17 @@ Nhật ký các đợt phát triển tính năng (mới nhất ở trên cùng).
 
 ---
 
+## 2026-12-25 (2) — Không tự điền địa chỉ, tiện ích; các mục trang chủ thành slide
+
+**Thay đổi:**
+- Toà nhà chưa nhập địa chỉ thì để trống (trước đây tự điền "Cầu Giấy, Hà Nội"); ẩn nhãn phường, dòng địa chỉ; bản đồ ẩn khi không có cả địa chỉ lẫn toạ độ.
+- Phòng chưa khai tiện ích thì ẩn mục tiện ích (trước đây tự điền Điều hòa, Wifi, Nóng lạnh, Giờ giấc tự do).
+- Trang chủ: "Đã xem gần đây", "Ngắn hạn", "Dài hạn" thành slide như mục phòng nổi bật, mỗi mục tối đa 20 phòng.
+
+**Đã kiểm tra:** tsc sạch, `vite build` thành công; chạy thử trên localhost đọc dữ liệu công khai của server test.
+
+**Còn lại (chưa sửa):** trang chi tiết vẫn tự lấy tiền cọc bằng giá một tháng, và mô tả phòng vẫn tự ghép câu "vị trí thoáng mát, an ninh tốt". "Đã xem gần đây" đã lưu trên trình duyệt còn giữ dữ liệu cũ đến khi mở lại phòng.
+
 ## 2026-12-25 — Slide phòng nổi bật và ảnh chi tiết phòng; sửa địa chỉ bị lặp
 
 **Thay đổi:**
